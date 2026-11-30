@@ -1,27 +1,23 @@
 ---
 title: Projects
-layout: default
+layout: folio
 ---
 
-# Projects
-
-Selected engineering work across full-stack products, developer platforms, observability, and game systems.
-
-## Current
-
-{% for project in site.data.projects.active %}
-### [{{ project.title }}]({{ project.url | relative_url }})
-
-{{ project.description }}
-
-{% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
-{% endfor %}
-## Earlier work
-
-{% for project in site.data.projects.completed %}
-### [{{ project.title }}]({{ project.url | relative_url }})
-
-{{ project.description }}
-
-{% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
-{% endfor %}
+<section class="folio-interior">
+  <header class="interior-heading">
+    <h1>Projects<span>.</span></h1>
+    <p>Selected work in game systems, full-stack applications, and developer tools.</p>
+  </header>
+  <section class="work-collection" aria-labelledby="current-projects">
+    <h2 id="current-projects">Current work</h2>
+    <div class="interior-card-grid">
+      {% for project in site.data.projects.active %}{% include work-card.html project=project %}{% endfor %}
+    </div>
+  </section>
+  <section class="work-collection" aria-labelledby="earlier-projects">
+    <h2 id="earlier-projects">Earlier work</h2>
+    <div class="interior-card-grid">
+      {% for project in site.data.projects.completed %}{% include work-card.html project=project %}{% endfor %}
+    </div>
+  </section>
+</section>

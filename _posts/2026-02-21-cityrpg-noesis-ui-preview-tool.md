@@ -9,7 +9,7 @@ tags: [NoesisGUI, WPF, C Sharp, Unreal Engine 5, UI Engineering, Developer Exper
 
 Launching Unreal Editor is an expensive way to answer a small UI question.
 
-When I only needed to check whether a menu wrapped correctly, whether a phone layout overflowed, or whether a catalog still looked readable with real data, the engine startup loop made each adjustment unnecessarily slow. I built a standalone WPF preview application that renders the same Noesis XAML used by the game.
+In February 2026, the standalone game used Noesis XAML. When I only needed to check whether a menu wrapped correctly, whether a phone layout overflowed, or whether a catalog still looked readable with real data, engine startup slowed each adjustment. I built a standalone WPF preview application that rendered the game's XAML directly.
 
 ## One source of truth
 
@@ -41,4 +41,4 @@ The harness later became valuable during larger refactors. When the primary UI i
 
 Developer experience work is often treated as optional polish. In this case, removing the engine from the inner UI loop changed what was practical to test. It became cheap to exercise overflow, alternate surfaces, real icons, and responsive sizing repeatedly.
 
-The best tool was not a replacement for in-engine validation. It was a way to reserve expensive engine runs for questions that actually required the engine.
+I could reserve engine runs for questions about input, focus, and behavior inside the game. In August, I retired the active XAML interface when I [brought the Brickadia Companion's Angular screens into Unreal with WebView2]({{ '/posts/cityrpg-overview/' | relative_url }}).

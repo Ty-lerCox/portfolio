@@ -1,0 +1,6 @@
+<li class="writing-row"{% if include.searchable %} data-index="{{ include.post.title | escape }} {{ include.post.description | escape }} {{ include.post.categories | join: ' ' | escape }} {{ include.post.tags | join: ' ' | escape }} {{ include.post.content | strip_html | normalize_whitespace | escape }}"{% endif %}>
+  {% if include.searchable %}{% assign date_format = '%b %d' %}{% else %}{% assign date_format = '%b %Y' %}{% endif %}
+  {% include writing-date.html post=include.post format=date_format %}
+  <a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a>
+  <span class="writing-subject">{{ include.post.categories | first | escape }}</span>
+</li>

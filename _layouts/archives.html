@@ -1,0 +1,33 @@
+---
+layout: folio
+---
+<section class="folio-interior">
+  <header class="interior-heading">
+    <h1>Engineering writing<span>.</span></h1>
+    <p>Case studies and field notes on multiplayer systems, logistics software, and tools for developers.</p>
+  </header>
+  <div class="archive-tools">
+    <label class="archive-search" hidden>
+      <span class="archive-search-mark" aria-hidden="true"></span>
+      <input type="search" id="writing-search" placeholder="Search articles" aria-label="Search articles by title, topic, or technology">
+    </label>
+    <nav class="interior-links" aria-label="Browse writing">
+      <a href="{{ '/categories/' | relative_url }}">Categories</a>
+      <a href="{{ '/tags/' | relative_url }}">Tags</a>
+    </nav>
+  </div>
+  <p id="writing-result" class="archive-feedback" role="status"></p>
+  {% for post in site.posts %}
+    {% assign year = post.date | date: '%Y' %}
+    {% if year != previous_year %}
+      {% unless forloop.first %}</ul></section>{% endunless %}
+      <section class="writing-year">
+        <h2>{{ year }}</h2>
+        <ul class="writing-list">
+      {% assign previous_year = year %}
+    {% endif %}
+    {% include writing-row.html post=post searchable=true %}
+    {% if forloop.last %}</ul></section>{% endif %}
+  {% endfor %}
+</section>
+<script src="{{ '/assets/js/writing-search.js' | relative_url }}" defer></script>

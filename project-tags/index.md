@@ -1,10 +1,8 @@
 ---
-title: Project Tags
-layout: default
+title: Project tags
+layout: page
 permalink: /project-tags/
 ---
-
-# Project tags
 
 - [Angular]({{ '/project-tags/angular.html' | relative_url }})
 - [C++]({{ '/project-tags/cpp.html' | relative_url }})

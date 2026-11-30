@@ -1,0 +1,7 @@
+<section class="folio-interior">
+  <p class="interior-crumb"><a href="{{ '/archives/' | relative_url }}">Writing</a> <span>/</span> <a href="{{ include.index | relative_url }}">{{ include.type }}</a></p>
+  <header class="interior-heading"><h1>{{ page.title | escape }}<span>.</span></h1></header>
+  <ul class="writing-list">
+    {% for post in page.posts %}{% include writing-row.html post=post %}{% endfor %}
+  </ul>
+</section>

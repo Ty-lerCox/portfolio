@@ -1,10 +1,11 @@
 ---
 layout: post
-title: 'CityRPG: A Standalone Unreal Engine Multiplayer RPG'
+title: 'CityRPG — One UI for a Mod and a Standalone Game'
 date: 2026-05-30 12:39:00 -0400
-last_modified_at: 2026-08-13 00:00:00 -0400
+work_period: Feb–Aug 2026
+last_modified_at: 2026-11-30 00:00:00 -0500
 pin: true
-description: A server-authoritative multiplayer RPG built in Unreal Engine 5 with native C++, TypeScript gameplay services, Noesis UI, deterministic simulation, and procedural-world tooling.
+description: I replaced the standalone game's Noesis/XAML screens with Angular in WebView2 so CityRPG's two games can share inventory, phone, and HUD components.
 categories: [CityRPG]
 tags:
   - Unreal Engine 5
@@ -12,7 +13,8 @@ tags:
   - TypeScript
   - Multiplayer
   - Dedicated Server
-  - NoesisGUI
+  - Angular
+  - WebView2
   - Firebase
   - Procedural Generation
   - Automation Testing
@@ -21,9 +23,15 @@ image:
   alt: 'CityRPG standalone Unreal Engine systems'
 ---
 
-_CityRPG_ is a standalone, server-authoritative multiplayer RPG built in Unreal Engine 5. It combines a native C++ runtime, a Puerts/Node-backed TypeScript gameplay layer, Noesis UI, Firestore persistence, dedicated-server targets, and a large automation surface.
+An inventory layout change used to mean two edits. I updated the Angular component in the Brickadia Companion, then reproduced the change in Noesis XAML for the standalone Unreal Engine 5 game. The in-game phone and heads-up display had the same duplication.
 
-The project began with a simple question: what would CityRPG become if it no longer had to live inside someone else's sandbox? The answer was not a direct port. The standalone version needed its own authority model, world simulation, networking, user interface, deployment path, and production tooling.
+In August 2026, I replaced the standalone game's active Noesis/XAML interface with the Companion's Angular screens. Unreal runs them in Microsoft Edge WebView2, an embedded Chromium runtime. I can now fix a shared layout once and test the result in both games.
+
+## What stays specific to each game
+
+The Brickadia Companion displays the Angular interface in a Windows overlay. The standalone build imports a versioned copy of those components and styles, adds its Unreal integration, and packages the result with the game. A shared fix reaches standalone when I import the updated version. Each host handles its own input and focus, including returning control to the player when the phone closes.
+
+When a player equips an item in standalone, Angular sends the selection through a versioned message bridge. The Unreal server checks the request against the player's inventory and applies the change. Unreal then sends Angular a snapshot of the inventory replicated to that player. The browser can draw the new equipment slot while the server retains the gameplay rules and Firebase credentials stay outside the browser.
 
 ## The architecture
 
@@ -32,13 +40,14 @@ The game is divided around clear ownership boundaries:
 - **Native C++** owns latency-sensitive and world-authoritative behavior: players, combat, ships, building placement, replicated state, harvesting, and runtime actors.
 - **TypeScript** owns rules that benefit from rapid iteration: quests, dialogue, civic systems, property taxation, commerce, buildable scripts, and persistence workflows.
 - **Firestore** stores durable player and world state through server-controlled paths.
-- **Noesis** presents game state and sends player intent without becoming the source of truth.
+- **Angular** renders the shared screens. In Unreal, a versioned message bridge supplies game state and accepts supported player actions.
 - **Automation tooling** exercises the same boundaries through C++, TypeScript, Python, PowerShell, and standalone UI tests.
 
 ```mermaid
 flowchart LR
-  Player["Player client"] --> UI["Noesis UI"]
-  UI --> Native["Authoritative UE5 C++ runtime"]
+  UI["Shared Angular screens"] --> Mod["Brickadia companion"]
+  UI --> Host["Unreal WebView2 host"]
+  Host <-->|Player actions and confirmed state| Native["UE5 C++ runtime"]
   Native <--> Rules["TypeScript rules and services"]
   Rules <--> Data["Firestore persistence"]
   Native --> World["Replicated world simulation"]
@@ -51,7 +60,7 @@ flowchart LR
 The February through May 2026 development window established several major slices:
 
 - A dedicated-server gameplay foundation with persistent players and scriptable world objects.
-- A standalone Noesis preview application for UI work without launching Unreal Editor.
+- A WPF preview application for the Noesis/XAML interface used at the time, so layouts could be tested without launching Unreal Editor.
 - Quest onboarding, combat feedback, crime, guard escalation, capture, jail, and civic services.
 - Moving ships with server-owned helm state, deck walking, buoyancy, replication smoothing, and voyage UI.
 - Deterministic, headless naval combat connected to a live tactical presentation layer.
@@ -69,6 +78,7 @@ That approach makes CityRPG useful as more than a game prototype. It is a demons
 
 ## Engineering case studies
 
+- [How I laid out a 390-property city and brought it into Unreal]({{ '/posts/spec-driven-cityrpg-worlds/' | relative_url }})
 - [Rebuilding CityRPG as a standalone Unreal Engine multiplayer game]({{ '/posts/cityrpg-standalone-architecture/' | relative_url }})
 - [Building a faster Noesis UI iteration loop]({{ '/posts/cityrpg-noesis-ui-preview-tool/' | relative_url }})
 - [Scriptable world objects with server authority]({{ '/posts/cityrpg-scriptable-world-objects/' | relative_url }})
@@ -84,4 +94,4 @@ That approach makes CityRPG useful as more than a game prototype. It is a demons
 
 ## Technology
 
-**Unreal Engine 5 · C++ · TypeScript · Puerts · Node.js · NoesisGUI · Firebase/Firestore · Python · PowerShell · WPF · Dedicated servers · Automation tests**
+**Angular · WebView2 · Unreal Engine 5 · C++ · TypeScript · Puerts · Node.js · Firebase/Firestore · Python · PowerShell · Dedicated servers · Automation tests**

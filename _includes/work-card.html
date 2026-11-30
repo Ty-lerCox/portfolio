@@ -1,0 +1,12 @@
+{% assign item = include.project %}
+<article class="work-card">
+  <a class="work-card-link" href="{{ item.url | relative_url }}">
+    <div class="work-cover"><img src="{{ item.preview | relative_url }}" alt="{{ item.preview_alt | escape }}" width="840" height="440" loading="lazy"></div>
+    <div class="work-info">
+      <span class="discipline">{{ item.discipline }}</span>
+      <h3>{{ item.short_title | default: item.title }}</h3>
+      <p>{{ item.description }}</p>
+      <ul class="tech-list" aria-label="Technologies">{% for tag in item.tags limit: 3 %}<li>{{ tag }}</li>{% endfor %}</ul>
+    </div>
+  </a>
+</article>

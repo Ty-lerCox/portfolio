@@ -52,3 +52,5 @@ Later phases materialized wall gates, shoreline dressing, lot buildings, a playa
 The pipeline then audited navigation, collision authority, harbor routes, player-visible cleanup, and performance. A promotion step moved a generated result into the playable-level path only after those gates passed.
 
 This is the part of procedural generation I find most interesting. The generator is not finished when it produces content. It is finished when it can explain what it produced, reproduce it, validate it, recover it, and hand it safely to the runtime.
+
+I later used a district plan to lay out a 390-property city in Brickadia and carry its streets and lots into an Unreal review level. [See the Sunhaven placement plan]({{ '/posts/spec-driven-cityrpg-worlds/' | relative_url }}).

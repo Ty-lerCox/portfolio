@@ -8,7 +8,7 @@ tags: [C++, Refactoring, NoesisGUI, Unreal Engine 5, Software Architecture, Auto
 mermaid: true
 ---
 
-CityRPG's main Noesis implementation had become a 40,890-line C++ file with a 2,868-line header. It handled menus, shell behavior, event routing, build mode, inventory, crafting, voyages, civic systems, appearance, settings, notifications, and large parts of the test surface.
+In May 2026, standalone CityRPG still presented its interface in Noesis XAML. Its main Noesis implementation had grown to a 40,890-line C++ file with a 2,868-line header. It handled menus, shell behavior, event routing, build mode, inventory, crafting, voyages, civic systems, appearance, settings, notifications, and large parts of the test surface.
 
 The problem was not merely file length. Every change had too many reasons to affect unrelated behavior.
 
@@ -55,4 +55,4 @@ This was essential to making the refactor safe. Compilation proved symbols moved
 
 Compatibility names are useful during migration and harmful afterward. Once the old class was gone, remaining `Cheat` terminology was renamed to `Main` or `Debug` according to actual responsibility. That prevented a temporary migration shell from becoming permanent architecture.
 
-Large refactors become manageable when each step has a boundary, a compatibility rule, and an executable proof. The achievement was not deleting 43,758 lines from two files. It was making future changes local again.
+After the split, a change to an inventory binding had a controller and a focused test suite of its own. In August, the standalone game [switched its active presentation to Angular in WebView2]({{ '/posts/cityrpg-overview/' | relative_url }}).

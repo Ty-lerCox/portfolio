@@ -1,48 +1,47 @@
 ---
-layout: default
-refactor: true
+layout: folio
 ---
-
-{% include lang.html %}
-
-{{ content }}
-
-{% assign posts = site.posts | where_exp: 'item', 'item.hidden != true and item.pin == true' %}
-{% if posts.size > 0 %}
-  <section class="portfolio-section writing-section">
-    <div class="section-heading">
-      <p class="section-kicker">Case studies</p>
-      <h2>More engineering work</h2>
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-copy">
+    <p class="overline role">Senior software engineer</p>
+    <h1 id="intro-title">Tyler Cox<span>.</span></h1>
+    <p class="intro-bio">I build full-stack applications, developer tools, and the systems behind multiplayer worlds.</p>
+    <div class="intro-actions">
+      <a class="button primary" href="#featured-work">{% include folio-icon.html name="grid" %}Explore my work</a>
+      <a class="button secondary" href="{{ '/resume/software-engineer.pdf' | relative_url }}">{% include folio-icon.html name="file" %}View résumé</a>
     </div>
-
-    <div id="post-list" class="flex-grow-1 px-xl-1">
-      {% for post in posts limit: 6 %}
-        <article class="card-wrapper card">
-          <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
-            {% assign card_body_col = '12' %}
-            {% if post.image %}
-              {% assign src = post.image.path | default: post.image %}
-              {% unless src contains '//' %}
-                {% assign src = post.media_subpath | append: '/' | append: src | replace: '//', '/' %}
-              {% endunless %}
-              {% assign alt = post.image.alt | xml_escape | default: 'Project preview' %}
-              <div class="col-md-5"><img src="{{ src }}" alt="{{ alt }}"></div>
-              {% assign card_body_col = '7' %}
-            {% endif %}
-
-            <div class="col-md-{{ card_body_col }}">
-              <div class="card-body d-flex flex-column">
-                <h3 class="card-title my-2 mt-md-0">{{ post.title }}</h3>
-                <div class="card-text content mt-0 mb-3"><p>{% include post-description.html %}</p></div>
-                <div class="post-meta flex-grow-1 d-flex align-items-end">
-                  <i class="far fa-folder-open fa-fw me-1"></i>
-                  <span class="categories">{{ post.categories | join: ', ' }}</span>
-                </div>
-              </div>
-            </div>
-          </a>
-        </article>
-      {% endfor %}
+    <div class="intro-meta">
+      <span>{% include folio-icon.html name="pin" %}{{ site.data.resume.location }}</span>
+      <span><i class="availability-dot" aria-hidden="true"></i>Open to remote roles</span>
     </div>
-  </section>
-{% endif %}
+  </div>
+  {% include sunhaven-showcase.html %}
+</section>
+
+<section id="featured-work" class="home-section" aria-labelledby="work-title">
+  <div class="section-head">
+    <h2 id="work-title">Selected work</h2>
+    <a class="section-link" href="{{ '/projects/' | relative_url }}">All projects</a>
+  </div>
+  <div class="work-grid">
+    {% assign projects = site.data.projects.active | concat: site.data.projects.completed %}
+    {% for project in projects %}{% if project.featured %}{% include work-card.html project=project %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="home-section writing-home" aria-labelledby="writing-title">
+  <div class="section-head">
+    <h2 id="writing-title">Engineering notes</h2>
+    <a class="section-link" href="{{ '/archives/' | relative_url }}">All writing</a>
+  </div>
+  {% assign notes = site.posts | where_exp: 'post', 'post.description and post.hidden != true' %}
+  <ul class="notes-list">
+    {% for note in notes limit: 3 %}
+      <li><a href="{{ note.url | relative_url }}">
+        {% include writing-date.html post=note format='%b %d, %Y' %}
+        <span class="note-title">{{ note.title }}</span>
+        {% include folio-icon.html name="book" %}
+      </a></li>
+    {% endfor %}
+  </ul>
+</section>

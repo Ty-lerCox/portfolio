@@ -16,7 +16,7 @@ The first architectural goal was therefore not feature parity. It was establishi
 
 In a multiplayer RPG, duplicated authority becomes a source of exploits and impossible bugs. I divided the system according to the kind of truth each layer should own.
 
-Native Unreal C++ owns the world. It creates actors, resolves combat, validates movement and placement, replicates state, and runs the dedicated server. TypeScript owns rules that change frequently, including quests, dialogue, commerce, civic policy, and buildable behavior. Firestore stores durable state, but only server-controlled paths can decide what is valid. Noesis renders state and submits intent; it never authors gameplay truth.
+Native Unreal C++ owns the world. It creates actors, resolves combat, validates movement and placement, replicates state, and runs the dedicated server. TypeScript owns rules that change frequently, including quests, dialogue, commerce, civic policy, and buildable behavior. Firestore stores durable state, but only server-controlled paths can decide what is valid. In this February implementation, Noesis displayed the confirmed state and sent player requests to Unreal.
 
 ```mermaid
 flowchart TD
@@ -28,7 +28,7 @@ flowchart TD
   Server -->|authoritative state| UI
 ```
 
-This split let me keep latency-sensitive behavior near the engine while retaining a fast development loop for content-heavy rules.
+This split let me keep latency-sensitive behavior near the engine while retaining a fast development loop for content-heavy rules. The same ownership model later supported the [move from Noesis to Angular in WebView2]({{ '/posts/cityrpg-overview/' | relative_url }}).
 
 ## A bridge, not two separate games
 

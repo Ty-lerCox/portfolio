@@ -1,21 +1,16 @@
 ---
-layout: default
+layout: folio
 ---
-
-{% if page.parent %}
-  {% assign parent = site.data.projects.active | where: "slug", page.parent | first %}
-  <p><a href="{{ '/projects/' | append: parent.slug | append: '/' | relative_url }}">← {{ parent.title }}</a></p>
-{% endif %}
-
-{{ content }}
-
-{% if page.tags %}
-<p>Tags:
-{% for tag in page.tags %}
-[{{ tag }}]({{ '/project-tags/' | append: tag | relative_url }}){% unless forloop.last %}, {% endunless %}
-{% endfor %}
-</p>
-{% endif %}
-
-<p><strong>Links:</strong> [Back to Projects]({{ '/projects/' | relative_url }}){% if page.demo %} • <a href="{{ page.demo }}">Source or Demo (if public)</a>{% endif %}</p>
-
+<article class="folio-interior legacy-project">
+  <p class="interior-crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a>
+    {% if page.parent %}{% assign parent_url = '/projects/' | append: page.parent | append: '/' %}
+      {% assign parent_page = site.pages | where: 'url', parent_url | first %}
+      {% if parent_page %}<span>/</span> <a href="{{ parent_url | relative_url }}">{{ parent_page.title | escape }}</a>{% endif %}
+    {% endif %}
+  </p>
+  <div class="folio-prose">{{ content }}</div>
+  <nav class="topic-pills" aria-label="Project tags">
+    {% for tag in page.tags %}<a href="{{ '/project-tags/' | append: tag | append: '.html' | relative_url }}">{{ tag | escape }}</a>{% endfor %}
+  </nav>
+  {% if page.demo and page.demo != 'https://example.com' %}<a class="article-link" href="{{ page.demo }}">Source or demo</a>{% endif %}
+</article>

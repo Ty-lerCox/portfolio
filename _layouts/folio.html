@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101318">
+    {% if page.layout == 'home' %}
+      {% seo title=false %}
+      <title>{{ page.title | escape }}</title>
+    {% else %}
+      {% seo %}
+    {% endif %}
+    <link rel="icon" href="{{ '/assets/img/portfolio-mark.png' | relative_url }}" type="image/png">
+    <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+    <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+    {% unless page.layout == 'home' %}<link rel="stylesheet" href="{{ '/assets/css/interior.css' | relative_url }}">{% endunless %}
+    {% if jekyll.environment == 'production' and site.analytics.google.id %}{% include analytics/google.html %}{% endif %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-bar">
+      <div class="wrap bar-inner">
+        <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Tyler Cox, home"><span class="brand-icon" aria-hidden="true">{% include folio-icon.html name="terminal" %}</span>Tyler Cox</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Work</a>
+          <a href="{{ '/archives/' | relative_url }}"{% if page.url == '/archives/' %} aria-current="page"{% endif %}>Writing</a>
+          <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+        </nav>
+        <a class="contact-link" href="mailto:{{ site.data.resume.email }}">{% include folio-icon.html name="mail" %}<span>Get in touch</span></a>
+      </div>
+    </header>
+    <main id="main-content" class="wrap" tabindex="-1">{{ content }}</main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Tyler Cox <span aria-hidden="true">/</span> {{ site.data.resume.location }}</span>
+        <nav aria-label="Contact links">
+          {% for account in site.data.resume.socialMedia %}<a href="{{ account.link }}">{{ account.socialMedia }}</a>{% endfor %}
+          <a href="mailto:{{ site.data.resume.email }}">Email</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

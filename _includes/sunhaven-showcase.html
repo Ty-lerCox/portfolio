@@ -1,0 +1,12 @@
+{% assign world_study = site.posts | where: 'slug', 'spec-driven-cityrpg-worlds' | first %}
+{% if world_study %}
+<a class="sunhaven-showcase" href="{{ world_study.url | relative_url }}" aria-labelledby="sunhaven-study-title">
+  <figure>
+    <img src="{{ '/assets/img/worlds/brickadia-island-overview.webp' | relative_url }}" width="1280" height="720" alt="In-game aerial view of the ring road, civic buildings, property rows and beach on a generated Brickadia island." fetchpriority="high">
+    <figcaption>
+      <span class="capture-source">CityRPG · Brickadia gameplay</span>
+      <span id="sunhaven-study-title">{{ world_study.title | escape }}</span>
+    </figcaption>
+  </figure>
+</a>
+{% endif %}

@@ -1,179 +1,84 @@
 ---
-layout: default
-refactor: true
-panel_includes:
-  - toc
-tail_includes:
-  - related-posts
-  - post-nav
-script_includes:
-  - comment
+layout: folio
 ---
-
-{% include lang.html %}
-
-{% include toc-status.html %}
-
-<article class="px-1" data-toc="{{ enable_toc }}">
-  <header>
-    <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
-    {% endif %}
-
-    <div class="post-meta text-muted">
-      <!-- published date -->
-      <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
-
-      <!-- lastmod date -->
-      {% if page.last_modified_at and page.last_modified_at != page.date %}
-        <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
+<article class="folio-interior case-study">
+  <p class="interior-crumb"><a href="{{ '/archives/' | relative_url }}">Writing</a>
+    {% for category in page.categories %}<span>/</span> <a href="{{ category | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ category | escape }}</a>{% endfor %}
+  </p>
+  <header class="interior-heading article-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+    <div class="article-byline">
+      {% if page.phase_count %}
+        <span>Research timeline · {{ page.phase_count }} phases</span>
+      {% elsif page.research_phase %}
+        <span>Research stage · {{ page.research_phase | escape }}</span>
+      {% else %}
+        {% if page.work_period %}<span>Project work · {{ page.work_period | escape }}</span>{% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.work_period %}Article date · {% endif %}{{ page.date | date: '%B %-d, %Y' }}</time>
+        {% if page.last_modified_at and page.last_modified_at != page.date %}<span>Updated {{ page.last_modified_at | date: '%B %-d, %Y' }}</span>{% endif %}
       {% endif %}
-
-      {% if page.image %}
-        {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
-        {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
-        {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-
-        {% if page.image.lqip %}
-          {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
-        {% endif %}
-
-        <div class="mt-3 mb-3">
-          <img {{ src }} {{ class }} {{ alt }} w="1200" h="630" {{ lqip }}>
-          {%- if page.image.alt -%}
-            <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
-          {%- endif -%}
-        </div>
-      {% endif %}
-
-      <div class="d-flex justify-content-between">
-        <!-- author(s) -->
-        <span>
-          {% if page.author %}
-            {% assign authors = page.author %}
-          {% elsif page.authors %}
-            {% assign authors = page.authors %}
-          {% endif %}
-
-          {{ site.data.locales[lang].post.written_by }}
-
-          <em>
-            {% if authors %}
-              {% for author in authors %}
-                {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-                {%- else -%}
-                  {{ site.data.authors[author].name }}
-                {%- endif %}
-                {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-              {% endfor %}
-            {% else %}
-              <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-            {% endif %}
-          </em>
-        </span>
-
-        <div>
-          <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews">
-                <i class="fas fa-spinner fa-spin small"></i>
-              </em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
-
-          <!-- read time -->
-          {% include read-time.html content=content prompt=true lang=lang %}
-        </div>
-      </div>
+      {% assign minutes = content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
+      <span>{{ minutes }} min read</span>
     </div>
   </header>
-
-  {% if enable_toc %}
-    <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
-      <span class="label text-truncate">{{ page.title }}</span>
-      <button type="button" class="toc-trigger btn me-1">
-        <i class="fa-solid fa-list-ul fa-fw"></i>
-      </button>
-    </div>
-
-    <button id="toc-solo-trigger" type="button" class="toc-trigger btn btn-outline-secondary btn-sm">
-      <span class="label ps-2 pe-1">{{- site.data.locales[lang].panel.toc -}}</span>
-      <i class="fa-solid fa-angle-right fa-fw"></i>
-    </button>
-
-    <dialog id="toc-popup" class="p-0">
-      <div class="header d-flex flex-row align-items-center justify-content-between">
-        <div class="label text-truncate py-2 ms-4">{{- page.title -}}</div>
-        <button id="toc-popup-close" type="button" class="btn mx-1 my-1 opacity-75">
-          <i class="fas fa-close"></i>
-        </button>
-      </div>
-      <div id="toc-popup-content" class="px-4 py-3 pb-4"></div>
-    </dialog>
-  {% endif %}
-
-  <div class="content">
-    {{ content }}
-  </div>
-
-  <div class="post-tail-wrapper text-muted">
-    <!-- categories -->
-    {% if page.categories.size > 0 %}
-      <div class="post-meta mb-3">
-        <i class="far fa-folder-open fa-fw me-1"></i>
-        {% for category in page.categories %}
-          <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
-          {%- unless forloop.last -%},{%- endunless -%}
-        {% endfor %}
-      </div>
+  <div class="article-columns">
+    {% if page.toc != false %}
+      <aside class="article-contents" hidden>
+        <details><summary>On this page</summary><nav aria-label="Article contents"></nav></details>
+      </aside>
     {% endif %}
-
-    <!-- tags -->
-    {% if page.tags.size > 0 %}
-      <div class="post-tags">
-        <i class="fa fa-tags fa-fw me-1"></i>
-        {% for tag in page.tags %}
-          <a
-            href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
-            class="post-tag no-text-decoration"
-          >
-            {{- tag -}}
-          </a>
-        {% endfor %}
+    <div class="article-main">
+      {% if page.image %}
+        <figure class="article-image">
+          {% assign hero_src = page.image.path | default: page.image %}
+          {% capture image_url %}{% include media-url.html src=hero_src subpath=page.media_subpath %}{% endcapture %}
+          <a href="{{ image_url }}"><img src="{{ image_url }}" alt="{{ page.image.alt | default: page.title | escape }}"></a>
+        </figure>
+      {% endif %}
+      {% assign asset_prefix = '/assets/' | relative_url | prepend: 'src="' %}
+      <div class="folio-prose article-body">{{ content | replace: 'src="/assets/', asset_prefix }}</div>
+      {% if page.tags.size > 0 %}
+        <nav class="topic-pills" aria-label="Article tags">
+          {% for tag in page.tags %}<a href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag | escape }}</a>{% endfor %}
+        </nav>
+      {% endif %}
+      <div class="article-end">
+        <small>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>
+        <details class="article-share">
+          <summary>Share article</summary>
+          <div class="interior-links">
+            {% assign share_title = page.title | url_encode %}
+            {% assign share_url = page.url | absolute_url | url_encode %}
+            {% for platform in site.data.share.platforms %}
+              {% if platform.link %}<a href="{{ platform.link | replace: 'TITLE', share_title | replace: 'URL', share_url | escape }}">{{ platform.type | escape }}</a>{% endif %}
+            {% endfor %}
+            <button type="button" id="copy-article" hidden>Copy link</button>
+          </div>
+        </details>
       </div>
-    {% endif %}
-
-    <div
-      class="
-        post-tail-bottom
-        d-flex justify-content-between align-items-center mt-5 pb-2
-      "
-    >
-      <div class="license-wrapper">
-        {% if site.data.locales[lang].copyright.license.template %}
-          {% capture _replacement %}
-        <a href="{{ site.data.locales[lang].copyright.license.link }}">
-          {{ site.data.locales[lang].copyright.license.name }}
-        </a>
-        {% endcapture %}
-
-          {{ site.data.locales[lang].copyright.license.template | replace: ':LICENSE_NAME', _replacement }}
-        {% endif %}
-      </div>
-
-      {% include post-sharing.html lang=lang %}
+      {% assign category = page.categories | first %}
+      {% assign related_posts = site.categories[category] | where_exp: 'post', 'post.url != page.url' %}
+      {% if related_posts.size > 0 %}
+        <section class="related-writing">
+          <h2>Related writing</h2>
+          <ul>{% for post in related_posts limit: 3 %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul>
+        </section>
+      {% endif %}
+      <nav class="post-pager" aria-label="Adjacent articles">
+        {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>Previous article</small>{{ page.previous.title | escape }}</a>{% endif %}
+        {% if page.next.url %}<a href="{{ page.next.url | relative_url }}"><small>Next article</small>{{ page.next.title | escape }}</a>{% endif %}
+      </nav>
     </div>
-    <!-- .post-tail-bottom -->
   </div>
-  <!-- div.post-tail-wrapper -->
+  <dialog class="image-viewer" aria-label="Expanded article image">
+    <form method="dialog"><button type="submit">Close</button></form>
+    <img alt="">
+  </dialog>
 </article>
+<script src="{{ '/assets/js/article.js' | relative_url }}" defer></script>
+{% if content contains 'language-mermaid' %}
+  {% include origin-type.html %}
+  <script src="{{ site.data.origin[type].mermaid.js | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/article-diagrams.js' | relative_url }}" defer></script>
+{% endif %}

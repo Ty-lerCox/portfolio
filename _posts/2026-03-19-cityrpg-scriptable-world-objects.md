@@ -19,12 +19,12 @@ Buildable actors publish explicit lifecycle and interaction events. The runtime 
 ```mermaid
 sequenceDiagram
   participant Player
-  participant Actor as UE5 Buildable
+  participant Buildable as UE5 Buildable
   participant Bridge as Native Script Bridge
   participant Rules as TypeScript Script
   participant World as Authoritative World
-  Player->>Actor: Interact / hit / overlap
-  Actor->>Bridge: Stable ID + event payload
+  Player->>Buildable: Interact / hit / overlap
+  Buildable->>Bridge: Stable ID + event payload
   Bridge->>Rules: Execute bound behavior
   Rules-->>Bridge: Requested effects
   Bridge->>World: Validate and apply
