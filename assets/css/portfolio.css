@@ -134,7 +134,7 @@ img { max-width: 100%; }
   .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .notes-list a { grid-template-columns: 1fr auto; gap: .3rem .8rem; }
   .notes-list .listing-date { grid-column: 1/-1; }
-  .notes-list .date-label { display: inline; margin-right: .5rem; }
+  .listing-date .date-label { display: inline-block; margin-left: .5rem; }
 }
 @media (max-width: 36rem) {
   .work-grid { grid-template-columns: 1fr; gap: 1.1rem; }

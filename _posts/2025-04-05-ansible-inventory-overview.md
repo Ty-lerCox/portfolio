@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Ansible Inventory Overview'
-date: 2021-01-01 00:00:00 +0000
+date: 2025-09-07 21:29:38 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "Organizing the host and group variables shared by Ansible deployment jobs."
 categories: [Ansible Inventory]
 tags:
     - Ansible
@@ -11,15 +14,12 @@ tags:
     - Configuration Management
     - Infrastructure as Code
     - Systems Administration
-    - Hosts Management
     - ansible-inventory
     - Dynamic Inventory
     - Inventory Plugins
     - group_vars
     - host_vars
     - YAML
-    - INI
-    - hosts.ini
     - Host Groups
     - Inventory Patterns
 image:
@@ -55,7 +55,7 @@ This project offers:
 -   **Makefile Support**
     -   Generate or fetch inventories for other jobs.
 -   **Dynamic Grouping**
-    -   Supports plugins for computed groups.
+    -   Ansible also supports computing groups through inventory plugins. The project’s documented generation scripts produce host files for jobs that consume them.
 
 ---
 
@@ -64,7 +64,7 @@ This project offers:
 -   **YAML-Based Definitions**
     -   Human-readable structure for hosts and variables.
 -   **Extensible Layout**
-    -   Additional inventories or variables can be added without disruption.
+    -   Additional groups and variables can be added to the inventory as environments change.
 -   **Integration Friendly**
     -   Designed to plug into other automation pipelines.
 
@@ -72,4 +72,4 @@ This project offers:
 
 ## Final Thoughts
 
-Ansible Inventory acts as a central ledger of infrastructure assets, enabling consistent automation without exposing sensitive topology details.
+Ansible Inventory acts as a shared list of automation targets and their settings. Playbooks select hosts or groups from that inventory. [Ansible’s inventory guide](https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html)

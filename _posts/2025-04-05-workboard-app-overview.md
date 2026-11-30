@@ -1,12 +1,15 @@
 ---
 layout: post
 title: 'Workboard Overview'
-date: 2021-01-01 00:00:00 +0000
+date: 2025-09-07 21:12:28 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "The Angular board logistics teams used to coordinate assignments, notes, and status changes."
 categories: [Workboard]
 pin: true
 image:
     path: /assets/img/9-1.png
-    alt: 'Workboard Screenshot'
+    alt: "Workboard illustration with color-coded stages above a logistics table"
 tags:
     - Angular
     - TypeScript
@@ -28,7 +31,7 @@ tags:
     - Responsive Design
 ---
 
-_Workboard_ is an internal dashboard that streamlines day‑to‑day coordination. It combines a modular Angular front end with cloud‑hosted services to keep teams in sync without exposing project specifics.
+_Workboard_ is an internal dashboard that streamlines day‑to‑day coordination. It combines a modular Angular front end with backend services for assignments, status changes, and notes.
 
 ---
 
@@ -37,7 +40,7 @@ _Workboard_ is an internal dashboard that streamlines day‑to‑day coordinatio
 Workboard is both:
 
 -   **A Task Hub** – offering list‑driven boards for tracking work items, assignments, and status changes.
--   **A Web Interface** – built in Angular and designed to offload business logic to backend APIs for scalability.
+-   **A Web Interface** – built in Angular and connected to backend APIs for data access and domain rules.
 -   **A Lightweight Portal** – enabling users to manage their responsibilities from a standard browser session.
 
 ---
@@ -72,7 +75,7 @@ Workboard is both:
 -   **Responsive Design**
     -   Layout adapts to various screen sizes for desktop or tablet use.
 
-![](/assets/img/workboard-release-notes.png)
+![Illustration of the Workboard release-notes panel over the main board]({{ '/assets/img/workboard-release-notes.png' | relative_url }})
 
 ---
 
@@ -99,4 +102,4 @@ Workboard is both:
 
 ## Final Thoughts
 
-Workboard provides a streamlined way to coordinate work without exposing internal project details. Its service‑oriented architecture and modern Angular tooling make it adaptable, maintainable, and ready to evolve alongside team needs.
+My logistics front-end work included building and maintaining Angular applications, managing shared state with RxJS and NgRx, and integrating with backend services. Workboard brought those concerns together in a workspace where users could scan the board and open details for one item.

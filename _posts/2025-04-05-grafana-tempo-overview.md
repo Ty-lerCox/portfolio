@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Grafana Tempo Container Overview'
-date: 2024-01-01 00:00:00 +0000
+date: 2025-09-07 21:29:38 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "Packaging a tracing backend for local evaluation with Docker."
 categories: [Grafana Tempo]
 tags:
     - Grafana
@@ -12,23 +15,12 @@ tags:
     - Distributed Tracing
     - Microservices
     - Monitoring
-    - Visualization
     - Telemetry
     - Containerization
     - DevOps
-    - OpenTelemetry
-    - OTLP
-    - TraceQL
-    - Jaeger
-    - Zipkin
-    - Prometheus
-    - Kubernetes
-    - Helm
-    - Loki
-    - Grafana Agent
 image:
     path: /assets/img/grafana.jpg
-    alt: 'Grafana Tempo Logo'
+    alt: 'Grafana Labs logo'
 ---
 
 _Grafana Tempo Container_ defines a Dockerized setup for the open-source tracing backend, enabling quick evaluation or local development of distributed tracing capabilities.
@@ -50,14 +42,14 @@ The container provides:
 ### Quick Start
 
 -   **Single Dockerfile**
-    -   Build and run without additional tooling.
+    -   Defines the steps for building the image. Running it requires a container runtime and the appropriate Tempo configuration.
 -   **Standard Ports**
     -   Exposes tracing endpoints for ingestion and queries.
 
 ### Adaptable Configuration
 
 -   **Environment Variables**
-    -   Adjust storage or retention settings.
+    -   Tempo can expand environment references in its configuration when that option is enabled. [Tempo configuration reference](https://grafana.com/docs/tempo/latest/configuration/)
 -   **Volume Mounts**
     -   Persist data or supply custom config files.
 
@@ -66,14 +58,14 @@ The container provides:
 ## Technical Backbone
 
 -   **Tempo**
-    -   Grafana’s high-scale tracing backend.
+    -   Grafana’s distributed tracing backend.
 -   **Docker**
     -   Image packaging for consistent environments.
 -   **Lean Dependencies**
-    -   Focused on core services only.
+    -   The image packages the tracing service for the sample.
 
 ---
 
 ## Final Thoughts
 
-The Grafana Tempo container offers a straightforward path to experiment with distributed tracing, leaving implementation details flexible for varied environments.
+The Grafana Tempo container offers a straightforward path to experiment with distributed tracing, before setting up the separate Ansible deployment. [Tempo deployment overview]({{ '/posts/tempo-overview/' | relative_url }})

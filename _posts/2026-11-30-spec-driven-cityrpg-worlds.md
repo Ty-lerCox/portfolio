@@ -12,7 +12,7 @@ Moving a neighborhood in Sunhaven also moves its storefronts, road entrances and
 
 ## Give each district a job
 
-For the September regional build, I wrote the layout in `region.sunhaven-districts-v15.json`. I gave Sunhaven 50% more dry land than its earlier layout while keeping doors, lanes and individual buildings at their authored sizes. A four-lane ring joined six districts. Each got one entrance, an easy landmark for a new player and a deliberate bottleneck for traffic.
+For the September regional build, I wrote the layout in `region.sunhaven-districts-v15.json` and used `regional-native-v15.json` to turn the plan into a Brickadia world. I gave Sunhaven 50% more dry land than its earlier layout while keeping doors, lanes and individual buildings at their authored sizes. A four-lane ring linked five outlying districts to the civic center. Each district got one gateway, an easy landmark for a new player and a deliberate bottleneck for traffic. Business and industrial describe land use in the plan. The world build leaves property registration to the backend.
 
 | District | What I placed there |
 | --- | --- |

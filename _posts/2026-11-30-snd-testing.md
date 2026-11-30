@@ -3,7 +3,8 @@ layout: post
 title: "Two clients, one round, two different screens"
 date: 2026-11-30 00:00:00 -0500
 research_phase: "Engine validation"
-description: "A rendered Unreal multiplayer test caught contradictory HUD messages after the game rules had passed."
+work_period: Oct 24, 2026
+description: "Reviewing a screenshot from a passing Unreal multiplayer test revealed two contradictory HUD messages."
 categories: ["Game Engineering"]
 tags: ["Unreal Engine 5", "Multiplayer", "Automated Testing"]
 ---

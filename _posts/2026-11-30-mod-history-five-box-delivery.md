@@ -3,12 +3,12 @@ layout: post
 title: "When three of the five boxes come back"
 date: 2026-11-30 00:00:00 -0500
 work_period: Jul–Aug 2026
-description: "A CityRPG freight order reserves materials for five physical boxes. Each box needs its own delivery or refund decision."
+description: "The CityRPG freight prototype reserves materials for five physical boxes. Each box needs its own delivery or refund decision."
 categories: [CityRPG]
 tags: ["Brickadia", "Game Systems", "Firestore", "Transactions"]
 ---
 
-A delivery job in Brickadia CityRPG starts in two places. In the Companion, a player can prepare cargo from materials they own. At a terminal in the game, the shipment becomes five physical boxes. Between those two moments the player can leave, the game can stop responding, or only some boxes can reach their destination. A single “finished” flag would lose the distinction between a successful delivery and a partial refund.
+The delivery prototype I built for Brickadia CityRPG started in two places. In the Companion, a player can prepare cargo from materials they own. At a terminal in the game, the shipment becomes five physical boxes. Between those two moments the player can leave, the game can stop responding, or only some boxes can reach their destination. A single “finished” flag would lose the distinction between a successful delivery and a partial refund.
 
 In July I built a test path that checked whether cargo had been loaded into the assigned vehicle and stayed at its destination long enough. I kept money out of that first version. The game still needed a reliable way to say which physical object it had moved.
 

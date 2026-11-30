@@ -3,6 +3,7 @@ layout: post
 title: "Replaying what the bot knew"
 date: 2026-11-30 00:00:00 -0500
 research_phase: "Replay instrumentation"
+work_period: Oct 27, 2026
 description: "An Unreal match recorder keeps the host’s view of events separate from the information a bot had at the time."
 categories: ["Game AI"]
 tags: ["Unreal Engine 5", "Replay", "Game AI", "Evaluation"]

@@ -3,6 +3,7 @@ layout: post
 title: 'Training a Search & Destroy AI, from self-play to weight-space editing'
 date: 2026-11-30 09:00:00 -0500
 phase_count: 3
+work_period: Oct–Nov 2026
 description: How I adapted search and self-play for a game with hidden information, measured what transferred to Unreal Engine 5, and used weight edits to explain individual decisions.
 categories: [Game AI]
 tags: [Reinforcement Learning, Self-Play, JAX, Python, Unreal Engine 5, Game AI, Evaluation]
@@ -55,7 +56,7 @@ I wanted to know whether I could trace one unwanted choice to the weights that p
 
 ### Could the team learn from earlier rounds?
 
-I trained two copies of the same policy for 3,072 rounds each. One could see what its team had learned in the previous four rounds. For the other, I blanked out the history. On the fresh simulator evaluation, both won **91 of 128**. The model with memory won five more rounds on attack and five fewer on defense. A model could use the extra information and still finish with the same overall score.
+I trained two copies of the same policy for 3,072 rounds each. One could see what its team had observed in the previous four rounds. For the other, I blanked out the history. On the fresh simulator evaluation, both won **91 of 128**. The model with memory won five more rounds on attack and five fewer on defense. I recorded the trial as a regression and kept the deployed policy. The tied total hid a loss on a role I was trying to protect.
 
 ### Changing a choice and measuring the cost
 

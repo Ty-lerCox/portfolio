@@ -1,7 +1,9 @@
 ---
 layout: post
 title: 'A Deterministic Procedural-Island Pipeline With Proof'
-date: 2026-05-08 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: May 2026
 description: Seeded world contracts, reproducibility hashes, road and lot validation, PCG dressing, recovery workflows, navigation audits, and performance gates for an Unreal island.
 categories: [CityRPG]
 tags: [Unreal Engine 5, Procedural Generation, Python, C++, PCG, World Partition, Automation Testing, Game Development]
@@ -36,7 +38,7 @@ A blank-map sandbox and regeneration plan prove that the island can be rebuilt f
 
 ## Seed 18422
 
-One checked-in validation artifact demonstrates the contract. Seed `18422` produced:
+The checked-in `GeneratedIslandsTest` validation report records the following layout for seed `18422` and its recipe.
 
 - 36 non-overlapping building lots.
 - 80 spawn points, including 64 marked safe.
@@ -49,7 +51,7 @@ One checked-in validation artifact demonstrates the contract. Seed `18422` produ
 
 Later phases materialized wall gates, shoreline dressing, lot buildings, a playable graybox, harbor details, landmarks, district clutter, harvest nodes, and friendly or hostile NPC surfaces.
 
-The pipeline then audited navigation, collision authority, harbor routes, player-visible cleanup, and performance. A promotion step moved a generated result into the playable-level path only after those gates passed.
+The pipeline then audited navigation, collision authority, harbor routes, player-visible cleanup, and performance. On May 21, a promotion script copied the art-slice map to the playable `L_Island` path. The placement and performance reports document separate checks on the generated island.
 
 This is the part of procedural generation I find most interesting. The generator is not finished when it produces content. It is finished when it can explain what it produced, reproduce it, validate it, recover it, and hand it safely to the runtime.
 

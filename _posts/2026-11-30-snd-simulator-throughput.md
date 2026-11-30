@@ -3,6 +3,7 @@ layout: post
 title: "Making a faster simulator keep its promises"
 date: 2026-11-30 00:00:00 -0500
 research_phase: "Simulator fidelity"
+work_period: Nov 2, 2026
 description: "How I measured a 4.59× speedup in a fixed 128-world benchmark and rejected an optimization that changed game outcomes."
 categories: ["Game AI"]
 tags: ["JAX", "CUDA", "Profiling", "Game AI"]

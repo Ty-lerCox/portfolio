@@ -1,7 +1,9 @@
 ---
 layout: post
 title: 'I Stopped Launching Unreal to Iterate on Game UI'
-date: 2026-02-21 18:00:00 -0500
+date: 2026-08-13 14:12:01 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Feb–May 2026
 description: A standalone WPF harness for rendering the game's real Noesis XAML, injecting realistic data, and capturing UI screenshots without waiting for Unreal Editor.
 categories: [CityRPG]
 tags: [NoesisGUI, WPF, C Sharp, Unreal Engine 5, UI Engineering, Developer Experience, Automation]
@@ -13,7 +15,7 @@ In February 2026, the standalone game used Noesis XAML. When I only needed to ch
 
 ## One source of truth
 
-The preview tool does not maintain a second copy of the UI. It links directly to the XAML under the game's `Content/Noesis` tree. A layout change appears in both the standalone harness and the packaged client.
+The preview tool does not maintain a second copy of the UI. The WPF project links supported layouts directly from the game's `Content/Noesis` tree and excludes engine-specific pages. Rebuilding the preview and the game picks up edits to those shared files.
 
 That constraint mattered. A mockup tool that slowly diverges from production is worse than no tool because it creates false confidence. The harness includes only the compatibility shims needed to parse game XAML in WPF, such as a small placeholder extension.
 

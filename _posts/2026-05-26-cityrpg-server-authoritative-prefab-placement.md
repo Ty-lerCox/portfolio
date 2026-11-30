@@ -1,7 +1,8 @@
 ---
 layout: post
 title: 'Server-Authoritative Prefab Placement With Responsive Client Previews'
-date: 2026-05-26 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+work_period: May 2026
 description: Coordinating build mode, ghost previews, input capture, plot containment, inventory consumption, persistence, and immediate transform selection.
 categories: [CityRPG]
 tags: [Unreal Engine 5, C++, Multiplayer, Building Systems, NoesisGUI, Server Authority, Automation Testing]

@@ -2,6 +2,7 @@
 layout: post
 title: 'Who gets to build the city?'
 date: 2026-11-30 00:00:00 -0500
+work_period: May–Nov 2026
 description: 'How a plot, a spare handaxe, and a shop on the corner give CityRPG players a hand in designing the city they share.'
 categories: [CityRPG]
 tags: [Game Design, Multiplayer, Sandbox, Player Economies]

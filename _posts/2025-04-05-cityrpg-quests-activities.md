@@ -1,7 +1,11 @@
 ---
 layout: post
 title: 'Quests & Activities'
-date: 2025-08-01 00:00:00 +0000
+date: 2025-09-07 10:47:58 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Aug 2025
+description: "How the first CityRPG quest log recognized a stone delivery and why a bank heist needed a different set of rules."
+date_label: First portfolio record
 categories: [CityRPG]
 tags:
     - CityRPG
@@ -11,56 +15,20 @@ image:
     alt: 'CityRPG Quests & Activities'
 ---
 
-CityRPG uses quests and quick activities to keep players busy whether they want story, side hustles, or high‑risk crimes.
+Two activities in the August 2025 Brickadia mod asked players to bring something back to the city. A greeter could ask for stone. A bank heist could send someone running from the bank with dirty money. From the player’s point of view, both had a beginning and a payoff. The game needed different evidence to decide when each was finished.
 
----
+## A delivery in the quest log
 
-## Quest Basics
+The Angular quest log tracked an active quest, individual objectives and completed quests. In Stone Run, the player spoke to the greeter, collected stone and turned it in. The quest service checked the count in the player’s inventory as it changed. Having enough stone satisfied the collection step. The delivery had its own completion action.
 
--   **Branching quest lines**: Talk to NPCs or use menus to pick a quest. Dialogue checks your past choices and quest state.
--   **Objective tracking**: Each quest has objectives that mark themselves complete when you do the required action or gather items.
--   **Repeatable content**: Some quests can restart after completion for steady cash or XP.
+The tests exercised Stone Run and a corresponding Lumber Run. Another case finished a repeatable onyx delivery, then started it again. Keeping the repeatable quest separate from its last completed attempt gave a player a reason to return to the same character.
 
----
+## Reading the quest log
 
-## Activities & Side Tasks
+Each entry showed the description, any listed rewards and the objectives. For a collection objective the player saw a count, such as the twelve stone required in the Stone Run test. The log marked completed steps and distinguished a finished one-time quest from a repeatable quest the player could start again.
 
--   **Task boards**: Short jobs like deliveries, crafting orders, or resource runs appear around the city.
--   **Free‑form challenges**: Chop wood, mine stone, or cook meals without taking a job; these still feed related skills.
--   **Group events**: Certain activities scale in reward when completed with friends or a business crew.
+## A bank heist in the running game
 
----
+The heist service checked the player’s role, hunger and inventory. Starting the heist consumed a laptop and increased the character’s wanted level. The service tracked whether the player stayed in the bank during the setup and presented a timed puzzle. Solving it opened the escape stage. A successful escape credited dirty money and awarded crime experience.
 
-## Bank Heists & Criminal Missions
-
--   **Laptop required**: Starting a heist consumes a laptop item and raises your wanted level immediately.
--   **Hacking puzzle**: A timed typing sequence determines if the vault opens. Wrong answers or leaving early fails the run.
--   **Dirty money & crime XP**: Escaping with the loot grants cash and XP while draining the city treasury.
-
----
-
-## Quest Log & Tracking
-
--   **In‑game log**: The Angular UI lists available quests, current objectives, and completed entries.
--   **Active quest**: Set one quest as active to highlight progress; finished quests move to a completed list.
--   **Dialogue hooks**: Talking to NPCs can start quests, advance objectives, or unlock new branches based on past actions.
-
----
-
-## Rewards & Progression
-
--   **Currency & items**: Quests pay cash, give items, or unlock recipes and permissions.
--   **Skill experience**: Actions tied to a quest also award XP to their related skills—law, crime, crafting, and more.
--   **Economy aware**: Some payouts scale with the live economy percentage or city policies.
-
----
-
-## Tips
-
--   Stock up before criminal missions; hunger or missing gear can end a run early.
--   Bring friends to watch your back during heists or escort deliveries.
--   Check the quest log often—new tasks and repeatables appear as the city evolves.
-
----
-
-Have an idea for a new quest or activity? Share it with the community and help grow the city’s adventures.
+The distinction mattered when writing tests. A quest could inspect a saved inventory count. A heist also needed to know where the character was and which stage of the attempt they had reached.

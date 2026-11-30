@@ -1,7 +1,9 @@
 ---
 layout: post
 title: 'Rebuilding CityRPG as a Standalone Unreal Engine Multiplayer Game'
-date: 2026-02-16 18:00:00 -0500
+date: 2026-08-13 14:12:01 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Feb 2026
 description: How I divided authority across Unreal C++, TypeScript services, Firestore persistence, and Noesis UI while moving CityRPG into its own dedicated-server game.
 categories: [CityRPG]
 tags: [Unreal Engine 5, C++, TypeScript, Multiplayer, Dedicated Server, Architecture, Firebase, NoesisGUI]
@@ -41,7 +43,7 @@ That pattern supports systems such as:
 - A civic service reading persistent state and returning an election or tax result.
 - A dialogue branch advancing only after server-owned conditions pass.
 
-Every bridge operation has a test seam. The C++ fixture can capture UI events, combat events, audio, effects, inventory, currency, player roles, and persistence payloads without requiring a full public server session.
+The gameplay bridge exposes test hooks for these operations. The C++ fixture can capture UI events, combat events, audio, effects, inventory, currency, player roles, and persistence payloads without requiring a full public server session.
 
 ## Dedicated-server reality
 

@@ -1,7 +1,9 @@
 ---
 layout: post
 title: 'Crime, Capture, and Jail as a Multiplayer State Machine'
-date: 2026-03-23 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Mar 2026
 description: Designing a server-authoritative law loop that survives combat, reconnects, role changes, custody, release, and persistent world state.
 categories: [CityRPG]
 tags: [Game Systems, Multiplayer, State Machines, TypeScript, C++, Firebase, NoesisGUI, Automation Testing]
@@ -16,7 +18,7 @@ CityRPG models that loop as explicit server-owned transitions rather than a coll
 
 An unlawful action adds demerits and can move a player into a wanted state. Attacking an active guard escalates pressure faster. Recent combat suppresses passive decay so a criminal cannot clear their status while the fight is still active.
 
-Law players can inspect wanted targets and attempt capture. A successful capture transfers the target into custody, writes the persistent jail state, and starts a real-time sentence. Release remains deterministic even if the player disconnects during custody.
+Law players can inspect wanted targets and attempt capture. A successful capture transfers the target into custody, writes the persistent jail state, and starts a real-time sentence. If the sentence expires while the player is offline, the server releases the character on the next load.
 
 ```mermaid
 stateDiagram-v2

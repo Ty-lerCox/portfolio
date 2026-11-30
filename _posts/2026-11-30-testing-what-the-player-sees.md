@@ -14,7 +14,7 @@ I ran into versions of that problem in two games. In CityRPG, the bank could hav
 
 ## Start where a player enters the system
 
-When I reorganized the commands in the Brickadia mod, I added tests around both the command entry points and the services behind them. The bank tests invoked the deposit handler with a malformed amount, an amount the player couldn't cover, and a valid amount. They checked the response and read back the stored account in a test database. Calling the handler kept the command's interpretation of the player's input inside the test.
+When I reorganized the commands in the Brickadia mod, I added tests around both the command entry points and the services behind them. The bank tests invoked the deposit handler with a malformed amount, an amount the player couldn't cover, and a valid amount. They checked the response and read back the account from a Firestore mock. Calling the handler kept the command's interpretation of the player's input inside the test.
 
 That refactor added 75 test files across the mod. Their practical value was that I could change a command and get feedback without starting Brickadia. The mock database also put a clear limit on the result. It could show me what the handler wrote. The question of what a player would recover after a real disconnect still needed a running game.
 

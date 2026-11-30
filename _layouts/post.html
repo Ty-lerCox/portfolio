@@ -9,14 +9,16 @@ layout: folio
     <h1>{{ page.title | escape }}</h1>
     {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
     <div class="article-byline">
+      <time class="article-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date_label | default: 'Published' | escape }} {{ page.date | date: '%B %-d, %Y' }}</time>
+      {% if page.work_period %}<span>Project work · {{ page.work_period | escape }}</span>{% endif %}
       {% if page.phase_count %}
         <span>Research timeline · {{ page.phase_count }} phases</span>
       {% elsif page.research_phase %}
         <span>Research stage · {{ page.research_phase | escape }}</span>
-      {% else %}
-        {% if page.work_period %}<span>Project work · {{ page.work_period | escape }}</span>{% endif %}
-        <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.work_period %}Article date · {% endif %}{{ page.date | date: '%B %-d, %Y' }}</time>
-        {% if page.last_modified_at and page.last_modified_at != page.date %}<span>Updated {{ page.last_modified_at | date: '%B %-d, %Y' }}</span>{% endif %}
+      {% endif %}
+      {% if page.last_modified_at %}
+        {% assign modified_day = page.last_modified_at | date: '%F' %}{% assign published_day = page.date | date: '%F' %}
+        {% if modified_day != published_day %}<time datetime="{{ page.last_modified_at | date_to_xmlschema }}">Updated {{ page.last_modified_at | date: '%B %-d, %Y' }}</time>{% endif %}
       {% endif %}
       {% assign minutes = content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
       <span>{{ minutes }} min read</span>

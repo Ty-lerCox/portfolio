@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Tempo Deployment Overview'
-date: 2024-01-01 00:00:00 +0000
+date: 2025-09-07 21:29:38 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "Deploying Tempo as the tracing backend in an observability stack."
 categories: [Tempo]
 tags:
     - Tempo
@@ -12,20 +15,15 @@ tags:
     - Distributed Tracing
     - Monitoring
     - Telemetry
-    - OpenTelemetry
     - Automation
     - Configuration Management
     - Infrastructure as Code
     - YAML
-    - Systems Administration
     - DevOps
-    - Microservices
-    - Containerization
     - Storage
-    - Scalability
 image:
     path: /assets/img/grafana.jpg
-    alt: 'Grafana Tempo Logo'
+    alt: 'Grafana Labs logo'
 ---
 
 _Tempo Deployment_ automates the setup of Grafana Tempo instances, providing a baseline for distributed tracing infrastructure.
@@ -47,16 +45,16 @@ This project includes:
 ### Automated Provisioning
 
 -   **Idempotent Roles**
-    -   Safe re-runs for upgrades or changes.
+    -   Roles describe how to apply installation and configuration settings again.
 -   **Service Management**
     -   Controls starting, stopping, and health checks.
 
 ### Configurable Storage
 
 -   **Backend Options**
-    -   Supports various storage backends via variables.
+    -   Tempo supports multiple storage backends. The deployment templates provide a place to select and configure one.
 -   **Retention Settings**
-    -   Adjust trace retention or compaction policies.
+    -   Tempo’s storage and retention settings govern the traces it keeps. [Tempo configuration reference](https://grafana.com/docs/tempo/latest/configuration/)
 
 ---
 
@@ -73,4 +71,4 @@ This project includes:
 
 ## Final Thoughts
 
-Tempo Deployment offers a repeatable pathway to introduce distributed tracing, keeping configuration details flexible and adaptable.
+Tempo Deployment offers a repeatable pathway to introduce distributed tracing, complementing application instrumentation, which supplies the spans that Tempo stores.

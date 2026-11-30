@@ -1,7 +1,11 @@
 ---
 layout: post
 title: 'Technical Backbone'
-date: 2025-08-01 00:00:00 +0000
+date: 2025-09-07 10:47:58 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Jul–Aug 2025
+description: "How the original Brickadia plugin, Angular interface and Firestore divided command handling, quest progress and persistent records."
+date_label: First portfolio record
 categories: [CityRPG]
 tags:
     - CityRPG
@@ -11,45 +15,20 @@ image:
     alt: 'CityRPG Technical Backbone'
 ---
 
-CityRPG splits its core systems across a dedicated game server, an Angular web interface, and a service-driven backend. This post explains how those pieces fit together and why the platform can scale beyond a single server.
+The summer 2025 version of CityRPG joined a TypeScript plugin for Brickadia, an Angular web interface and Firebase. A bank heist and a resource quest show why the game needed more than one place to run its rules.
 
+## What belonged to the running game
 
----
+The plugin registered commands with Omegga, the Brickadia server manager. A command handler could reach the part of the game that knew about a player’s location or a voyage’s crew. The bank heist service used the player’s current zone to decide whether a heist could advance. The voyage service tracked time aboard and settled the crew’s share of a shipment.
 
-## Dedicated Server & Plugin Layer
+The plugin wrote persistent records to Firestore. An election, for example, stored ballots and recorded the winner. Payroll could credit a player’s bank account independently of whether that player had a browser open.
 
--   **TypeScript server plugin** – A managed plugin layer mediates gameplay events and higher-level commands.
--   **Reactive pipeline** – RxJS streams process chat commands, inventory changes, and world events in real time.
--   **Native hooks** – When low-level control is required, C++/UE5 hooks surface data to the plugin for higher-level handling.
+## What belonged to the interface
 
-## Angular Web UI
+The Angular application provided screens for business membership, elections, quests and voyages. The quest service subscribed to the player’s Firestore document and used RxJS to update objective progress when the inventory changed. The early Electron overlay could host the local web application in an always-on-top window and let mouse clicks pass through to Brickadia.
 
--   **In-game overlay** – Menus and HUD elements render with Angular, sharing components with the external website for rapid iteration.
--   **State management** – NgRx keeps UI state predictable; actions from the plugin or backend flow into a single store.
--   **Offline-ready** – The UI caches essential data so players retain menus even during transient network hiccups.
+## What the cloud stored
 
-## Cloud Services
+The Firestore service kept local caches up to date from changes to player and commercial-lot records. Other records, such as the city’s education settings, were scoped to a server. Keeping persistent state outside the server process explains how a balance or a property could survive a restart.
 
--   **Firebase** – Firestore, Auth, and Cloud Functions persist player data, run server-side validation, and push realtime updates.
--   **Job queues & functions** – Long-running tasks (heist resolution, voyage logic) execute in functions to avoid blocking the game loop.
--   **Analytics** – Centralized logs and metrics feed future balancing and abuse detection.
-
-## Scaling Across Servers
-
--   **Shared accounts** – Because identity and inventory live in Firebase, players can move between CityRPG regions without losing progress.
--   **Service boundaries** – Each server only owns session state; all persistent data is remote, allowing new shards to spin up quickly.
--   **Future extensions** – Additional microservices (matchmaking, trading post) can plug in without touching the core plugin.
-
----
-
-## Developer Workflow
-
--   **TypeScript everywhere** – Both plugin and Angular code use TypeScript for type safety and tooling.
--   **Testing & CI** – Scripts validate gameplay logic with ts-node tests; GitHub Actions can run them on pull requests.
--   **Config-driven** – Environments and feature flags load from Firebase, letting admins tweak balance without redeploying.
-
----
-
-## Summary
-
-CityRPG's technical backbone separates presentation, game logic, and persistence so the platform stays maintainable and ready for growth. The combination of an Angular UI, a TypeScript server plugin, native integration, and Firebase services supports a living world that can span multiple servers.
+The same project included a Firebase Function for prefab uploads. The heist timer and voyage payouts still ran in the game plugin. That split explains an important constraint of this version. Firestore could retain a crew or an election between sessions, while the game still needed a running server to observe a character leaving the bank.

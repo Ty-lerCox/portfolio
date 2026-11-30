@@ -8,7 +8,7 @@ categories: [CityRPG]
 tags: ["Brickadia", "Firebase", "Cloud Functions", "Backend Engineering"]
 ---
 
-A CityRPG player uses two applications at once. Brickadia hosts the physical world. A companion application shows quests, inventory and other information tied to the same player. When I moved part of the backend into a new generation of Firebase Functions, six accounts already had valid links between the two. I wanted all six to keep working through the release.
+A CityRPG player uses two applications at once. Brickadia hosts the physical world. A companion application shows quests, inventory and other information tied to the same player. When I moved part of the backend into a new generation of Firebase Functions, six existing sessions linked the two. I wanted those links to survive the release.
 
 I divided the migration by who could answer each question. A Function can record a quest change or recover the result of an earlier purchase. Only the running game can confirm which team a player is actually on. I gave the backend a way to ask the game about the specific player and connection that initiated a change. A delayed answer from an earlier connection could then be recognized before it affected the current player.
 

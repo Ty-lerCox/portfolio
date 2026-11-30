@@ -38,7 +38,7 @@ layout: folio
   <ul class="notes-list">
     {% for note in notes limit: 3 %}
       <li><a href="{{ note.url | relative_url }}">
-        {% include writing-date.html post=note format='%b %d, %Y' %}
+        {% include writing-date.html post=note %}
         <span class="note-title">{{ note.title }}</span>
         {% include folio-icon.html name="book" %}
       </a></li>

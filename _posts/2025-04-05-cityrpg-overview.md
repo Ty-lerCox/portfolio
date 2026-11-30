@@ -1,8 +1,9 @@
 ---
 layout: post
 title: 'CityRPG — One UI for a Mod and a Standalone Game'
-date: 2026-05-30 12:39:00 -0400
-work_period: Feb–Aug 2026
+date: 2025-09-05 17:23:44 -0400
+date_label: First portfolio record
+work_period: Feb–Oct 2026
 last_modified_at: 2026-11-30 00:00:00 -0500
 pin: true
 description: I replaced the standalone game's Noesis/XAML screens with Angular in WebView2 so CityRPG's two games can share inventory, phone, and HUD components.
@@ -31,7 +32,7 @@ In August 2026, I replaced the standalone game's active Noesis/XAML interface wi
 
 The Brickadia Companion displays the Angular interface in a Windows overlay. The standalone build imports a versioned copy of those components and styles, adds its Unreal integration, and packages the result with the game. A shared fix reaches standalone when I import the updated version. Each host handles its own input and focus, including returning control to the player when the phone closes.
 
-When a player equips an item in standalone, Angular sends the selection through a versioned message bridge. The Unreal server checks the request against the player's inventory and applies the change. Unreal then sends Angular a snapshot of the inventory replicated to that player. The browser can draw the new equipment slot while the server retains the gameplay rules and Firebase credentials stay outside the browser.
+In October, I verified the equipment path with a signed-in player. Angular sends the selection through a versioned message bridge. The Unreal server checks the request against the player's inventory and applies the change. Unreal then sends Angular a snapshot of the inventory replicated to that player. The browser can draw the new equipment slot while the server retains the gameplay rules and Firebase credentials stay outside the browser.
 
 ## The architecture
 
@@ -65,7 +66,7 @@ The February through May 2026 development window established several major slice
 - Moving ships with server-owned helm state, deck walking, buoyancy, replication smoothing, and voyage UI.
 - Deterministic, headless naval combat connected to a live tactical presentation layer.
 - Seeded procedural islands with reproducibility proofs, validation reports, navigation, collision, and performance audits.
-- A compatibility-preserving decomposition of a 43,758-line UI implementation into focused controllers.
+- A UI refactor that split 43,758 nonblank lines of C++ implementation and declarations into focused controllers and shell code.
 - Server-authoritative prefab placement with client-side ghost previews and plot-boundary validation.
 
 ## Engineering philosophy

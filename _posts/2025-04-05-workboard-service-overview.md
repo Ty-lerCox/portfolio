@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Workboard API Overview'
-date: 2021-01-01 00:00:00 +0000
+date: 2025-09-07 21:12:28 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "The ASP.NET Core service behind Workboard’s data access and updates to connected clients."
 categories: [Workboard]
 tags:
     - Workboard
@@ -38,7 +41,7 @@ image:
     alt: 'Workboard API'
 ---
 
-_Workboard API_ is a backend service that supports a modular operations platform. It blends secure data access with real-time communication to streamline collaboration across teams.
+_Workboard API_ is a backend service that supports a modular operations platform. It connects the Angular board to stored data and sends updates to connected clients.
 
 ---
 
@@ -62,7 +65,7 @@ Workboard API provides:
     -   Authorization handlers let teams tailor access levels for different functions.
 
 -   **Auditing & Logging**
-    -   NLog traces application behavior for troubleshooting and compliance.
+    -   NLog records application events for troubleshooting.
 
 ### Data & Process Management
 
@@ -78,10 +81,10 @@ Workboard API provides:
 
 -   **SignalR Hubs**
 
-    -   Push shipment or status data instantly to subscribed clients.
+    -   Send shipment or status changes to subscribed clients. SignalR supports multiple transports, including WebSockets where available. [Microsoft’s SignalR overview](https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction)
 
 -   **Caching & Metrics**
-    -   In-memory caching improves responsiveness.
+    -   The architecture includes an in-memory cache alongside the request path.
     -   OpenTelemetry metrics provide insight into API usage and performance.
 
 ---
@@ -94,7 +97,7 @@ Workboard API provides:
 
 -   **Keycloak Authentication**
 
-    -   Handles token validation and user claims transformation.
+    -   Keycloak is the identity provider. The API’s middleware and authorization handlers use the caller’s identity to evaluate access.
 
 -   **OpenTelemetry & Prometheus**
 
@@ -107,4 +110,4 @@ Workboard API provides:
 
 ## Final Thoughts
 
-Workboard API delivers a flexible foundation for operational tools, combining **secure endpoints**, **real-time communication**, and **observable metrics**. Built with ASP.NET Core and modern libraries, it is ready to scale and adapt as organizational needs evolve.
+Workboard API delivers a flexible foundation for operational tools, combining **secure endpoints**, **real-time communication**, and **observable metrics**. My logistics work included integrating Angular clients with .NET services and instrumenting application requests.

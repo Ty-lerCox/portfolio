@@ -1,14 +1,16 @@
 ---
 layout: post
 title: 'Replacing a 43,758-Line UI God Object Without Losing Behavior'
-date: 2026-05-25 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: May 2026
 description: A compatibility-driven decomposition of CityRPG's main Noesis implementation into domain controllers, shell services, and focused automation suites.
 categories: [CityRPG]
 tags: [C++, Refactoring, NoesisGUI, Unreal Engine 5, Software Architecture, Automation Testing, Technical Debt]
 mermaid: true
 ---
 
-In May 2026, standalone CityRPG still presented its interface in Noesis XAML. Its main Noesis implementation had grown to a 40,890-line C++ file with a 2,868-line header. It handled menus, shell behavior, event routing, build mode, inventory, crafting, voyages, civic systems, appearance, settings, notifications, and large parts of the test surface.
+In May 2026, standalone CityRPG still presented its interface in Noesis XAML. Immediately before the May 24 split, its main Noesis implementation contained 40,890 nonblank lines in the C++ file and 2,868 in the header. It handled menus, shell behavior, event routing, build mode, inventory, crafting, voyages, civic systems, appearance, settings, notifications, and large parts of the test surface.
 
 The problem was not merely file length. Every change had too many reasons to affect unrelated behavior.
 
@@ -43,7 +45,7 @@ flowchart TD
 
 The work moved through focused sectors: Town Hall, exchange, build-mode catalog state, appearance, shared request dispatch, UI event routing, deposits, laundering, law, bank heists, bounty boards, furnace, business, voyages, quests, crafting, inventory, skills, settings, and shell recovery.
 
-The final structure spread responsibilities across 259 controller and shell source files and replaced the original implementation. The number is not a goal by itself; it reflects narrow translation units around coherent ownership and test seams.
+The May 25 checkpoint had 259 header and implementation files for controllers, the shell and the main Noesis instance. It replaced the original implementation file. The number is not a goal by itself; it reflects narrow translation units around coherent ownership and test seams.
 
 ## Split the tests too
 

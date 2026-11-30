@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Grafana Agent Deployment Overview'
-date: 2024-01-01 00:00:00 +0000
+date: 2025-09-07 21:29:38 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "Historical deployment work for the Grafana Agent telemetry collector."
 categories: [Grafana Agent]
 tags:
     - Grafana
@@ -12,22 +15,18 @@ tags:
     - Metrics
     - Logs
     - Telemetry
-    - OpenTelemetry
     - Prometheus
     - Loki
     - Automation
     - Configuration Management
-    - Infrastructure as Code
     - YAML
     - Systems Administration
-    - Cloud Native
-    - DevOps
 image:
     path: /assets/img/grafana.jpg
-    alt: 'Grafana Logo'
+    alt: 'Grafana Labs logo'
 ---
 
-_Grafana Agent Deployment_ provides automation for installing and configuring telemetry agents, helping systems report metrics and logs to centralized observability platforms.
+_Grafana Agent Deployment_ provides automation for installing and configuring telemetry agents, so selected hosts could forward metrics and logs to their configured backends.
 
 ---
 
@@ -46,9 +45,9 @@ The project includes:
 ### Automated Setup
 
 -   **Idempotent Tasks**
-    -   Safely installs or updates agents.
+    -   Applies the intended package and configuration to the selected hosts.
 -   **Service Management**
-    -   Ensures processes start and remain running.
+    -   Starts the configured agent service and checks its status.
 
 ### Configurable Pipelines
 
@@ -72,4 +71,6 @@ The project includes:
 
 ## Final Thoughts
 
-Grafana Agent Deployment standardizes how telemetry agents are rolled out, allowing infrastructure to surface insights with minimal manual intervention.
+Grafana Agent Deployment standardizes how telemetry agents are rolled out, using host variables to supply settings for each environment.
+
+**Product lifecycle update.** Grafana Agent reached end of life on November 1, 2025. Grafana identifies Alloy as its successor. [Grafana Agent lifecycle notice](https://grafana.com/docs/agent/latest/)

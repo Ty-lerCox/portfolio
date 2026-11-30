@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Grafana Deployment Overview'
-date: 2024-01-01 00:00:00 +0000
+date: 2025-09-07 21:29:38 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "Provisioning Grafana and the data sources behind service-health dashboards."
 categories: [Grafana]
 tags:
     - Grafana
@@ -27,10 +30,10 @@ tags:
     - Time Series
 image:
     path: /assets/img/grafana.jpg
-    alt: 'Grafana Logo'
+    alt: 'Grafana Labs logo'
 ---
 
-_Grafana Deployment_ automates installation and configuration of the Grafana visualization platform, enabling teams to expose dashboards with minimal manual setup.
+_Grafana Deployment_ automates installation and configuration of the Grafana visualization platform, including the data sources behind the dashboards.
 
 ---
 
@@ -49,7 +52,7 @@ This project features:
 ### Automated Provisioning
 
 -   **Idempotent Tasks**
-    -   Safe re-runs for upgrades or changes.
+    -   Roles describe the desired installation and configuration for a subsequent run.
 -   **Service Control**
     -   Handles starting, stopping, and enabling services.
 
@@ -58,7 +61,7 @@ This project features:
 -   **Data Source Setup**
     -   Preload connections to metrics or logs.
 -   **Dashboard Deployment**
-    -   Push curated dashboards during installation.
+    -   Provision dashboard definitions alongside their data source connections. Grafana supports YAML files for data sources and a configured provider for loading dashboards. [Grafana provisioning documentation](https://grafana.com/docs/grafana/latest/administration/provisioning/)
 
 ---
 
@@ -75,4 +78,4 @@ This project features:
 
 ## Final Thoughts
 
-Grafana Deployment provides a repeatable path to spin up dashboards, keeping observability tooling consistent without revealing internal metrics.
+Grafana Deployment provides a repeatable path to spin up dashboards, including the service-health dashboards I worked on using Prometheus metrics, Loki logs, and Tempo traces.

@@ -125,7 +125,7 @@
 .writing-list, .category-index, .topic-pills { margin: 0; padding: 0; list-style: none; }
 .writing-row {
   display: grid;
-  grid-template-columns: 6rem 1fr minmax(6rem, 20%);
+  grid-template-columns: 9rem 1fr minmax(6rem, 20%);
   position: relative;
   gap: .8rem 1.25rem;
   align-items: baseline;
@@ -284,8 +284,8 @@
 @media (max-width: 39.99rem) {
   .interior-card-grid, .writing-year, .category-index, .skill-index dl > div { grid-template-columns: 1fr; }
   .writing-year { gap: .7rem; }
-  .writing-row { grid-template-columns: 4.9rem 1fr; gap: .4rem .7rem; }
-  .writing-subject { grid-column: 2; text-align: left; }
+  .writing-row { grid-template-columns: 1fr; gap: .35rem; }
+  .writing-subject { text-align: left; }
   .skill-index dl > div { gap: .3rem; }
   .about-aside { padding: 1.2rem; }
   .post-pager { display: grid; }

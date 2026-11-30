@@ -1,7 +1,8 @@
 ---
 layout: post
 title: 'The Hard Part of Ships Is Walking on the Deck'
-date: 2026-04-10 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+work_period: Mar–Apr 2026
 description: Building server-owned ship movement, helm control, deck walking, buoyancy, prediction, and regression telemetry for a multiplayer Unreal game.
 categories: [CityRPG]
 tags: [Unreal Engine 5, C++, Multiplayer, Replication, Networking, Game Physics, Automation Testing]

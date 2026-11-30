@@ -1,7 +1,11 @@
 ---
 layout: post
 title: 'Skills & Jobs'
-date: 2025-08-01 00:00:00 +0000
+date: 2025-09-07 10:47:58 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Jul–Aug 2025
+description: "How early Brickadia CityRPG builds separated a character’s job, education progress and periodic pay."
+date_label: First portfolio record
 categories: [CityRPG]
 tags:
     - CityRPG
@@ -11,81 +15,22 @@ image:
     alt: 'CityRPG Skills & Jobs'
 ---
 
-This guide explains how progression works in CityRPG through two pillars: skills and jobs. Use it to pick a role, earn pay, and level up by doing the activities you enjoy.
+In the summer 2025 Brickadia mod, a job described the work a character held. Education recorded the progress that qualified them for a role. By the end of August those systems let a player pursue a career in law or health and gave the server a way to decide when they qualified for its next tier.
 
----
+## Two career paths
 
-## Jobs
+The August job catalog defined five law roles, from Cadet through Officer, Sergeant and Lieutenant to Chief. The health path ran from Intern to Nurse, Doctor, Surgeon and Chief Surgeon. Each tier had a minimum level in its subject and a base salary. Prisoner was a separate internal role, excluded from the list of jobs a player could apply for.
 
--   **Where to apply**: Visit the Town Hall or use in-game job actions to apply or quit. Jobs map to dedicated-server teams under the hood, so taking a job also changes your team; quitting returns you to the neutral team.
--   **Payroll**: Everyone on a job receives an automatic paycheck every few minutes deposited straight into the bank. Payouts can scale with the global economy modifier when active.
--   **Current roles**:
-    -   Greeter: Welcome new players and help them get situated.
-    -   Courier: Deliver parcels and items around the city.
-    -   Shopkeeper: Operate stores and sell goods to other players.
-    -   Factory Worker: Craft materials and finished goods.
-    -   Police Officer: Enforce the law and respond to crime.
-    -   Doctor: Heal and support other players.
-    -   Prisoner: Temporary role while serving a sentence (auto‑assigned, auto‑removed on release).
+The education configuration also had experience curves for activities such as mining, woodcutting and sailing. Collecting resources and holding a salaried job were different ways to participate in the city. A player bringing lumber back from a trip could be making progress without taking a lumberjack position.
 
-> Note: The Miner and Lumberjack roles have been removed; resource gathering is open to everyone.
+## Taking a job at Town Hall
 
-### Law Enforcement
+A citizen at Town Hall could use `/job list` to see the positions they qualified for, including salary and education requirements. Applying with `/job apply <id>` assigned the corresponding game team. Quitting at Town Hall returned the character to the team associated with their overall level.
 
--   **Demerits & wanted**: Crimes add demerits and raise a player’s wanted level. Officers can see who is wanted at a glance.
--   **Apprehension rewards**: Eliminating a wanted player grants a small bounty to the officer’s wallet and clears the target’s wanted level. Unlawful kills add demerits even for officers.
--   **Records**: Players can clear their own record inside the Town Hall for a fee using the in‑game action/menu (shortcut command: `/clearrecord`).
+A separate Town Hall action, `/clearrecord`, collected an outstanding fine from the player’s bank and cleared their wanted status. Paying that fine and applying for a job were different requests, even when a player used the same building for both.
 
-### Criminal Play
+## Earning a paycheck
 
--   **Not a “job,” but a path**: Crime is a set of activities rather than a formal job—e.g., weapon crafting and sales, bank heists, hacking minigames, and money laundering.
--   **Bounties & risk**: Completing criminal contracts can pay out cash; getting caught adds demerits, raises wanted, and may result in jail time.
--   **Money laundering**: Launder cash in a bank zone. Larger amounts take longer; nearby officers increase the chance of a bust and penalties if caught.
+The 2025 payroll service looked up the jobs held by people who were online. On its default five-minute cycle, it adjusted each salary by the city’s economy percentage and deposited positive pay into that player’s bank account. Separately, payroll checked whether a business owed the player a salary.
 
----
-
-## Skills
-
-CityRPG uses a light, RuneScape‑inspired system: do the activity to gain the related XP. Leveling up unlocks effectiveness, recipes, or opportunities in that area.
-
--   **Law**: Earn XP for successful apprehensions and lawful actions as an officer.
--   **Crime**: Gain XP by completing criminal activities and bounty‑style contracts.
--   **Crafting**: Make components and goods; improve efficiency and unlock higher tiers over time.
--   **Cooking/Restaurant**: Prepare meals and sell food via shop systems.
--   **Gathering**: Chop wood and mine stone freely; deposit at resource terminals to convert to cash, and use materials in crafting.
-
-> Tip: You don’t need a specific job to level most skills—choose a job for steady income, then pursue the skills you enjoy.
-
----
-
-## How Progression Feels
-
--   **Play → Earn**: Perform actions to gain XP in that skill. Hold a job for steady pay and role‑specific perks.
--   **Economy‑aware**: Paychecks and certain rewards can scale up or down with the live economy value.
--   **Teams & roles**: Your job equals your team; swapping jobs swaps teams automatically.
-
----
-
-## Useful Actions & Commands
-
--   Jobs: Apply/quit at Town Hall UI (or via `/job apply <id>` and `/job quit`).
--   Banking: Payroll goes to your bank account. Bank zone actions include `/deposit`, `/withdraw`, `/balance`.
--   Records: Clear your criminal record inside the Town Hall (`/clearrecord`, fee applies).
--   Purchases: Confirm store/weapon/food buys with `/yes` after a prompt.
-
----
-
-## FAQ
-
--   Can I level skills without a job?  
-    Yes. Jobs provide income and a role identity, but most skills level from doing the activity itself.
-
--   Do I keep progress if I switch jobs?  
-    Yes. Skills and inventories persist when you change roles or teams.
-
--   How do I stop being a prisoner?  
-    The prisoner role ends automatically when your sentence expires (even across restarts).
-
----
-
-If you want this page to include specifics (XP values, perk unlocks, or job IDs), let us know and we’ll add tables with exact numbers.
+That design made a citywide change visible in an individual bank balance. Two players holding the same job at different points in the economy could receive different pay, even though neither player had changed roles.

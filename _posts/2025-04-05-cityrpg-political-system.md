@@ -1,7 +1,11 @@
 ---
 layout: post
 title: 'Political System'
-date: 2025-08-01 00:00:00 +0000
+date: 2025-09-07 10:47:58 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Jul–Aug 2025
+description: "How the Brickadia mod’s individual mayoral election evolved into a contest between player-founded nations."
+date_label: First portfolio record
 categories: [CityRPG]
 tags:
     - CityRPG
@@ -11,61 +15,18 @@ image:
     alt: 'CityRPG Election Details'
 ---
 
-CityRPG features an in-game political layer where players campaign for office, set city policy, and keep the economy running. This post explains how elections work, what powers leaders hold, and how citizens can keep their government in check.
+CityRPG tried two versions of elected government in the summer of 2025. In the July Brickadia mod, a player could enter a mayoral election and other players voted for an individual candidate. By the end of August, a nation’s founder could enter on behalf of the nation. Voters were choosing which group would lead the city.
 
----
+## A vote for a nation
 
-## Elections
+The founder entered a nation with `/election run` while the election was open. The default entry fee was $100 from the founder’s in-game bank, and the default candidate limit was five nations. Each voter could cast one ballot with `/election vote <nationName>`. The service checked the candidate and the voter’s prior ballot together when it saved a vote.
 
--   **When they occur**: Elections may trigger automatically when enough players are online or can be started manually by the server.
--   **Running**: Use the Town Hall interface or `/election run` to enter the race. There is usually a fee to discourage spam candidates.
--   **Voting**: Once the election period opens, players cast votes via UI or `/election vote <name>`. Highest votes wins.
--   **Term**: The winner becomes city leader (mayor) until impeached, removed, or a new election is held.
+The nation with the most votes won. If two tied, the earlier registration took precedence. The system stored the winning nation as the city’s leader, so the result could outlast the game session that produced it.
 
----
+## What the winner could change
 
-## Leadership Powers
+The city administration commands let the leading nation’s founder set prices for resources such as stone and lumber, post a city contract, and manage tax rates by category. Food, weapons and services appeared separately in `/cityadmin tax list`. A business could feel the result at its counter when a customer bought a meal.
 
--   **Set Taxes**: Leaders can adjust city tax rates affecting property, sales, and payroll. Use `/economy tax <value>` or in-game menus.
--   **Manage Budget**: City funds collected from taxes and fines can be allocated to events or infrastructure.
--   **Post Contracts & Policies**: Leaders may post city contracts (`/citycontractpost`) or modify policies that influence gameplay loops.
--   **Economy Modifier**: Leaders can influence the live economy percentage via donations or certain policies, shifting payouts up or down.
+## Impeachment and accountability
 
----
-
-## Taxes & City Funds
-
--   **Sources**: Income flows from sales cuts, fines, and donation commands like `/donate <amount>`.
--   **Usage**: Funds can seed events, pay bounties, or buffer the city economy.
--   **Transparency**: Players can check city status with `/city` or `/economy` to see current rates and balances.
-
----
-
-## Impeachment & Accountability
-
--   **Impeach Command**: Unhappy citizens can call `/impeach` to start a removal vote. A majority ousts the current leader.
--   **Auto-Removal**: Leaders may also be removed for inactivity or poor approval depending on server rules.
--   **Checks & Balances**: Regular elections and open commands ensure no one holds power indefinitely.
-
----
-
-## Useful Commands
-
--   `/election run`, `/election vote <name>` – participate in elections.
--   `/economy`, `/economy tax <value>` – view or adjust the economy and tax rate (leader only).
--   `/city` – view current city funds and policy summary.
--   `/impeach` – call for a vote to remove the current leader.
--   `/donate <amount>` – contribute to the city economy.
-
----
-
-## FAQ
-
--   **Can anyone run for office?**
-    Yes, as long as you pay the entry fee and the election is active.
--   **Do taxes affect all income?**
-    Taxes typically apply to sales, payroll, and property; check `/city` for specifics.
--   **What happens to city funds?**
-    Leaders can allocate funds for events or bonuses; unspent money carries over to the next administration.
-
-Add screenshots of election posters, the mayor’s office, and economic graphs to make the political system feel alive.
+Citizens also had a way to challenge the result. The impeachment service counted distinct votes against the sitting government and charged voters an in-game bank fee. Its default threshold was three votes. The size of the online population did not determine how many votes removal required.

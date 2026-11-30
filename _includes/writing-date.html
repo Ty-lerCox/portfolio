@@ -1,9 +1,5 @@
-{% if include.post.phase_count -%}
-  <small class="listing-date"><span class="date-label">Research timeline</span>{{ include.post.phase_count }} phases</small>
-{%- elsif include.post.research_phase -%}
-  <small class="listing-date"><span class="date-label">Research stage</span>{{ include.post.research_phase | escape }}</small>
-{%- elsif include.post.work_period -%}
-  <small class="listing-date"><span class="date-label">Project work</span>{{ include.post.work_period | escape }}</small>
-{%- else -%}
-  <time class="listing-date" datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: include.format }}</time>
-{%- endif %}
+<span class="listing-date">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}" aria-label="{{ include.post.date_label | default: 'Published' | escape }} {{ include.post.date | date: '%B %-d, %Y' }}">{{ include.post.date | date: '%b %-d, %Y' }}</time>
+  {% if include.post.work_period %}<span class="date-label">Work · {{ include.post.work_period | escape }}</span>{% endif %}
+  {% if include.post.phase_count %}<span class="date-label">{{ include.post.phase_count }} research phases</span>{% elsif include.post.research_phase %}<span class="date-label">{{ include.post.research_phase | escape }}</span>{% endif %}
+</span>

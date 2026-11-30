@@ -1,18 +1,22 @@
 ---
 layout: post
 title: 'Odeya — Archived Product Case Study'
-date: 2025-03-15 00:00:00 +0000
+date: 2025-09-05 17:23:44 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+work_period: "Mar–May 2025"
+description: "An archived Angular product that kept one YouTube playlist current from a collection of channels."
 pin: false
 categories: [Odeya]
 tags: [Angular, SSR, RxJS, NgRx, TypeScript, Firebase, YouTube API, Product Engineering]
 image:
   path: /assets/img/odeya-overview.png
-  alt: 'Odeya playlist curation interface'
+  alt: "Odeya playlist library"
 ---
 
-> **Project status:** Odeya was retired in 2026. This page is preserved as a product and engineering case study; the hosted service is no longer available.
+> **Project status.** I retired Odeya in 2026. This page preserves the product and engineering work.
 
-_Odeya_ was a focused utility for heavy YouTube users. It grouped channels into collections and automatically maintained a single destination playlist whenever those channels published new videos.
+_Odeya_ was a focused utility for heavy YouTube users. It grouped channels into collections and automatically maintained a single destination playlist as those channels published new videos.
 
 ## Product idea
 
@@ -21,9 +25,9 @@ The problem was simple but repetitive: keeping topic-based playlists current req
 - **Channel collections** grouped creators by topic.
 - **Automatic population** routed new uploads into the correct playlist.
 - **Shareable pages** made curated collections useful beyond a single account.
-- **Server-side rendering** exposed meaningful page content to crawlers and link previews.
+- **Server-side rendering** placed collection content in the initial HTML for crawlers and link previews. [Angular’s server rendering guide](https://angular.dev/guide/ssr)
 
-![](/assets/img/odeya-playlist-edit.png)
+![Odeya playlist editor showing included channels]({{ '/assets/img/odeya-playlist-edit.png' | relative_url }})
 
 ## Engineering approach
 
@@ -31,10 +35,10 @@ The application used Angular, RxJS, NgRx, TypeScript, Firebase, and the YouTube 
 
 Server-side rendering supported searchable, shareable collection pages without giving up the interaction model of an Angular application.
 
-![](/assets/img/odeya-discover-mobile.png)
+![A public collection page on a phone]({{ '/assets/img/odeya-discover-mobile.png' | relative_url }})
 
 ## What I took from it
 
-Odeya was a useful exercise in shipping and operating a focused product: defining a narrow user problem, integrating with a third-party platform, handling authentication and quotas, and deciding when a service had reached the end of its useful life.
+Odeya gave me experience shipping a focused product that depended on another platform. The central design decision was letting people manage one collection of channels while the application maintained the destination playlist.
 
-Retiring it also created room to focus on projects with deeper systems work, including CityRPG and the reverse-engineered game server modding framework.
+The archived views above show both sides of that decision, from editing a collection to sharing its public page.

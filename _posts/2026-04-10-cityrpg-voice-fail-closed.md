@@ -1,7 +1,8 @@
 ---
 layout: post
 title: 'A Voice Architecture That Fails Closed'
-date: 2026-04-10 19:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+work_period: Apr 2026
 description: Designing provider boundaries, server-issued tokens, null adapters, telemetry, and testable state transitions before enabling a third-party voice SDK.
 categories: [CityRPG]
 tags: [Unreal Engine 5, C++, Voice, Firebase, Security, Architecture, Telemetry, Automation Testing]

@@ -1,7 +1,8 @@
 ---
 layout: post
 title: 'Turning Unreal Performance Debugging Into a Repeatable Pipeline'
-date: 2026-03-27 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+work_period: Mar–May 2026
 description: Moving from anecdotal PIE hitch reports to scripted capture, CSV analysis, subsystem isolation, and targeted polling reductions.
 categories: [CityRPG]
 tags: [Unreal Engine 5, Performance, Profiling, Python, PowerShell, NoesisGUI, Developer Tooling]

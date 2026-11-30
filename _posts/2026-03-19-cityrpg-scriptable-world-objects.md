@@ -1,7 +1,9 @@
 ---
 layout: post
 title: 'Scriptable World Objects Without Surrendering Server Authority'
-date: 2026-03-19 18:00:00 -0400
+date: 2026-08-13 14:12:01 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Mar 2026
 description: How CityRPG lets TypeScript define rapidly changing world behavior while native Unreal code retains identity, validation, and authoritative execution.
 categories: [CityRPG]
 tags: [Unreal Engine 5, C++, TypeScript, Scripting, Multiplayer, Firebase, Automation Testing]
@@ -10,11 +12,11 @@ mermaid: true
 
 World objects in an RPG accumulate behavior quickly. A tree can be harvested, a shop can sell inventory, a pressure plate can open a bank flow, and a civic building can expose an election or law service. Encoding every variation as a new native class would make iteration slow; allowing arbitrary scripts to control the world would weaken authority.
 
-CityRPG uses a narrower model: TypeScript can define behavior, but native code owns the actor, identity, event source, and final side effect.
+TypeScript defines an object’s behavior. Unreal owns the actor, its identity and the event that triggered the script. Game services handle changes to balances and persistent records.
 
 ## The event boundary
 
-Buildable actors publish explicit lifecycle and interaction events. The runtime resolves a stable buildable ID, attaches authored configuration, and produces a structured payload. TypeScript evaluates the corresponding script and returns requests through a constrained bridge.
+Buildable actors publish explicit lifecycle and interaction events. The runtime resolves a stable buildable ID, attaches authored configuration, and produces a structured payload. The bound script calls the runtime API for the action it needs, such as granting an item or asking the business service to complete a sale.
 
 ```mermaid
 sequenceDiagram
@@ -26,12 +28,12 @@ sequenceDiagram
   Player->>Buildable: Interact / hit / overlap
   Buildable->>Bridge: Stable ID + event payload
   Bridge->>Rules: Execute bound behavior
-  Rules-->>Bridge: Requested effects
+  Rules->>Bridge: Request a world effect
   Bridge->>World: Validate and apply
   World-->>Player: Replicated result and UI feedback
 ```
 
-Scripts can request supported operations such as audio, visual effects, inventory changes, persistence, or UI messages. They do not receive unrestricted access to engine memory or authoritative player state.
+Scripts can request supported operations such as audio, visual effects, inventory changes, persistence, or UI messages. The publishing path checks scripts before accepting them, and the authored behavior uses the operations exposed by the runtime.
 
 ## Publishing and binding
 

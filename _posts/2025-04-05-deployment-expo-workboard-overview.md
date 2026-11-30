@@ -1,7 +1,10 @@
 ---
 layout: post
 title: 'Deployment Workboard Overview'
-date: 2021-01-01 00:00:00 +0000
+date: 2025-09-07 21:29:38 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+date_label: First portfolio record
+description: "How the Workboard deployment playbooks connected application updates, configuration, and service checks."
 categories: [Deployment Workboard]
 tags:
     - Ansible
@@ -19,22 +22,7 @@ tags:
     - Service Management
     - Health Checks
     - CI/CD
-    - Continuous Deployment
-    - Monitoring
-    - Logging
-    - Security
-    - Cloud
-    - Containers
-    - Virtualization
-    - Networking
-    - Scripting
-    - Configuration as Code
     - Deployment Automation
-    - CI/CD Pipelines
-    - Monitoring and Logging
-    - Security Automation
-    - Cloud Automation
-    - Virtualization Management
 image:
     path: /assets/img/workboard-deployment.png
     alt: 'Workboard Deployment'
@@ -49,7 +37,7 @@ _Deployment Workboard_ automates rollout of the related web application, using A
 This project provides:
 
 -   **Playbooks for Deployment** – sequence tasks for installing and updating the app.
--   **Configuration Management** – ensures target machines share the same setup.
+-   **Configuration Management** – applies the selected configuration to the target machines.
 -   **Host Inventory Usage** – leverages group and environment definitions.
 
 ---
@@ -59,9 +47,9 @@ This project provides:
 ### Automated Rollouts
 
 -   **Idempotent Tasks**
-    -   Safe to rerun without adverse effects.
+    -   Tasks that declare a desired state can be rerun to bring a host back to that state. Repeatability depends on the module and the task.
 -   **Environment Awareness**
-    -   Handles staging, production, or other contexts.
+    -   The deployment diagram shows separate staging and production target groups.
 
 ### Service Management
 
@@ -85,4 +73,4 @@ This project provides:
 
 ## Final Thoughts
 
-Deployment Workboard delivers a controlled pathway to push application changes, aligning multiple hosts with minimal manual effort.
+Deployment Workboard delivers a controlled pathway to push application changes, grouping application updates, service restarts, and post-change checks into a single deployment procedure.

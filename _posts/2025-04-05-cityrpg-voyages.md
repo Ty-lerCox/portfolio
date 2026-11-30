@@ -1,7 +1,11 @@
 ---
 layout: post
 title: 'Voyages & Sea Exploration'
-date: 2025-08-01 00:00:00 +0000
+date: 2025-09-07 10:47:58 -0400
+last_modified_at: 2026-11-30 00:00:00 -0500
+work_period: Aug 2025
+description: "How the August 2025 Brickadia mod organized a voyage and split its cargo between a captain and crew."
+date_label: First portfolio record
 categories: [CityRPG]
 tags:
     - CityRPG
@@ -11,75 +15,29 @@ image:
     alt: 'CityRPG homepage'
 ---
 
-Voyages turn the open sea into a cooperative resource loop. Gather a crew, claim a ship, and sail to remote islands packed with stone and lumber. This post explains how voyages work, from planning to payouts.
+In August 2025 I added voyages to the Brickadia version of CityRPG. A captain could organize a crew for a resource trip, choose how to compensate them and assign a ship. A voyage carried a record of who joined and how much time each crew member spent aboard.
 
----
+## Recruiting and departing
 
-## Starting a Voyage
+The captain created a voyage with `/voyage create`, chose a ship and shared the voyage’s four-character code. Players could enter that code to join. The start check counted the captain toward both the minimum crew and the ship’s capacity. A captain who recruited enough people for one ship could still have too many for another.
 
--   Create a voyage with `/voyage create [payPerMinute|crewCut=<percent>] [label]`.
-    -   `payPerMinute` provides periodic wages to crew.
-    -   `crewCut=<percent>` splits a percentage pool when the voyage ends.
--   Assign a ship using `/voyage set-ship <shipId>`. Each ship has a capacity and minimum crew.
--   Update compensation or label later with `/voyage set-comp ...` and `/voyage set-label ...`.
--   Kick misbehaving members with `/voyage kick <playerNameOrId>`.
+![Voyage creation screen](/assets/img/cityrpg-voyage-create.webp)
 
-![](/assets/img/cityrpg-voyage-create.webp)
+## The cargo and the crew’s share
 
----
+The resource guide placed trees on the main island and stone on voyage islands placed by a server administrator. A stone block took five accepted hits and could yield stone or a gem. Gathered materials could go into ship storage for the return trip.
 
-## Recruiting and Launching
+A captain could choose a wage per minute or reserve a percentage of the cargo for the crew. In the wage model, the service paid crew members for whole minutes aboard. In the cargo model, it calculated a pool from the stone and lumber in the hold. Each crew member’s share depended on their recorded time relative to the others. The captain retained the remaining materials, including pieces left over after rounding.
 
--   Share the four-letter voyage ID so others can join via `/voyage join <id>` and confirm.
--   Check progress with `/voyage info <id>` to see crew and status.
--   When the minimum crew is met, the captain runs `/voyage start` to sail out.
--   Captains can't leave until the voyage is ended with `/voyage end`.
+## Voyage commands in the August build
 
-![](/assets/img/cityrpg-voyage-manage.webp)
+| Action | Command |
+| --- | --- |
+| Choose a ship | `/voyage set-ship <shipId>` |
+| List voyages and inspect a crew | `/voyage list` and `/voyage info <id>` |
+| Join a crew | `/voyage join <id>` |
+| Depart or settle the trip | `/voyage start` and `/voyage end` |
 
----
+![Voyage management screen](/assets/img/cityrpg-voyage-manage.webp)
 
-## Life at Sea
-
--   Remote islands contain trees and stone nodes that respawn continuously.
--   Click the nodes to harvest; stone blocks break after five hits and roll for gems like rubies or sapphires.
--   Carry up to 10 lumber and 10 stone at a time. Use `storeonship` bricks to stash resources in the ship's hold.
--   Pay-per-minute voyages automatically pay crew over time. Crew-cut voyages distribute resources based on time spent when the captain ends the trip.
-
----
-
-## Wrapping Up
-
--   Finish with `/voyage end` to distribute payouts and transfer stored materials to the captain.
--   Resources can be sold at `depositresources` bricks or processed for crafting.
--   Voyages broadcast major events to crew (joining, compensation changes, payouts).
-
----
-
-## Quick Command Reference
-
-```log
-/voyage create [payPerMinute|crewCut=<percent>] [label]
-/voyage list
-/voyage info <id>
-/voyage join <id>
-/voyage leave
-/voyage start
-/voyage kick <player>
-/voyage end
-/voyage set-ship <shipId>
-/voyage set-comp [payPerMinute|crewCut=<percent>]
-/voyage set-label <label>
-```
-
----
-
-## Tips & Future Plans
-
--   Bring a balanced crew to meet ship requirements and gather faster.
--   Voyages are perfect for training new players and stocking the city economy.
--   Future updates aim to add NPC encounters and cooperative combat, making the seas even more dangerous.
-
----
-
-Voyages open up the world beyond the harbor. With the right ship and crew, the ocean becomes a lucrative playground for anyone willing to set sail.
+The compensation choice changed what a recruit agreed to. A wage gave the crew a return for time aboard. A cargo share tied that return to what everyone brought home.
